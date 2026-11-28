@@ -5,7 +5,6 @@ import type { ExecutionContext } from "hono";
 import { upgradeWebSocket } from "hono/cloudflare-workers";
 import { HTTPException } from "hono/http-exception";
 import {
-  createProviderInstance,
   deserializeContext,
   generateGenericProfile,
   providerDefinitions,
@@ -50,16 +49,17 @@ const settingsSchema = z.object({
   providerConfig: z.record(z.string(), z.unknown()),
 });
 
-function createSessionRuntime(env: Env) {
+export function createSessionRuntime(env: Env) {
   const cloudSettings = JSON.parse(env.COREPLY_CLOUD_SETTINGS);
   cloudSettings.providerConfig.generateText.instructions =
-    env.COREPLY_CLOUD_INSTRUCTIONS;
+    env.COREPLY_CLOUD_INSTRUCTIONS ??
+    cloudSettings.providerConfig.generateText.instructions;
   const config = settingsSchema.parse(cloudSettings);
   const settings = providerDefinitions[config.providerId].settingsSchema.parse(
     config.providerConfig,
   );
   return {
-    provider: createProviderInstance(config.providerId),
+    provider: providerDefinitions[config.providerId].createInstance(),
     settings,
     modelId: `${billingProviders[config.providerId]}/${settings.model}`,
     autumn: new Autumn({
@@ -70,15 +70,14 @@ function createSessionRuntime(env: Env) {
   };
 }
 
-async function trackModelResponse(
+export async function trackModelResponse(
   autumn: Autumn,
   customerId: string,
   modelId: string,
   response: Parameters<
     NonNullable<ProviderInstanceOptions["onModelResponse"]>
   >[0],
-  generationId: string,
-  attempt: number,
+  properties: NonNullable<Parameters<Autumn["trackTokens"]>[0]["properties"]>,
 ) {
   const { inputTokenDetails, outputTokenDetails } = response.usage;
   // Totals include cached input and reasoning. Autumn expects separate pools.
@@ -99,12 +98,11 @@ async function trackModelResponse(
     cacheReadTokens: inputTokenDetails.cacheReadTokens,
     cacheWriteTokens: inputTokenDetails.cacheWriteTokens,
     reasoningTokens: outputTokenDetails.reasoningTokens,
-    properties: { generationId, attempt },
+    properties,
     async: true,
   });
   console.info("Cloud token usage accepted", {
-    generationId,
-    attempt,
+    ...properties,
     modelId,
     inputTokens: inputTokenDetails.noCacheTokens,
     outputTokens: outputTokenDetails.textTokens,
@@ -163,8 +161,7 @@ function createSuggestionHandler(env: Env, ctx: ExecutionContext, user: User) {
           user.id,
           modelId,
           response,
-          generationId,
-          ++attempt,
+          { generationId, attempt: ++attempt },
         ).catch((error: unknown) => {
           console.error("Cloud token tracking failed", {
             generationId,
@@ -196,6 +193,7 @@ function createSuggestionHandler(env: Env, ctx: ExecutionContext, user: User) {
       console.error("Cloud suggestion failed", {
         generationId,
         error: error instanceof Error ? error.name : "UnknownError",
+        message: error instanceof Error ? error.message : undefined,
       });
       // Never expose provider errors, settings, credentials, or prompt content.
       if (error instanceof HTTPException) throw error;

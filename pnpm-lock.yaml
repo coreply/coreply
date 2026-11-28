@@ -555,6 +555,9 @@ importers:
       vite-plugin-rnw:
         specifier: ^0.0.12
         version: 0.0.12(react-native-web@0.21.4(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(supports-color@10.2.2)(vite@8.3.7(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@24.10.1)(vite@8.3.7(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
       wrangler:
         specifier: 4.146.0
         version: 4.146.0(@types/node@24.10.1)
@@ -13349,7 +13352,6 @@ snapshots:
       magic-string: 0.30.21
     optionalDependencies:
       vite: 8.3.7(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
-    optional: true
 
   '@vitest/mocker@4.1.12(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
@@ -18071,7 +18073,6 @@ snapshots:
       '@types/node': 24.10.1
     transitivePeerDependencies:
       - msw
-    optional: true
 
   vitest@4.1.12(@types/node@26.6.6)(vite@8.3.7(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:

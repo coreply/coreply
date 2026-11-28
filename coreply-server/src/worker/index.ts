@@ -7,6 +7,7 @@ import { billing } from "./billing";
 import { suggestionWebSocket } from "./suggestions";
 import { cloudOrigins } from "./origins";
 import { demoSuggestions } from "./demo-suggestions";
+import { suggestionsHttp } from "./suggestions-http";
 const app = new Hono<{
   Bindings: Env;
   Variables: { session: typeof auth.$Infer.Session };
@@ -18,7 +19,7 @@ app.route("/api/suggestions/ws", suggestionWebSocket);
 
 app.use("/api/*", cors({
   origin: (origin, c) => {
-    const allowed = c.req.path === "/api/auth/one-time-token/generate"
+    const allowed = c.req.path === "/api/auth/one-time-token/generate" || c.req.path === "/api/suggestions"
       ? cloudOrigins.includes(origin)
       : origin === c.env.CLOUD_WEB_ORIGIN;
     return allowed ? origin : "";
@@ -33,8 +34,11 @@ app.all("/api/auth/*", (c) => auth.handler(c.req.raw));
 app.route("/api/demo-suggestions", demoSuggestions);
 app.use("/api/*", requireSession);
 app.use("/api/*", csrf({
-  origin: (origin, c) => origin === c.env.CLOUD_WEB_ORIGIN,
+  origin: (origin, c) => c.req.path === "/api/suggestions"
+    ? cloudOrigins.includes(origin)
+    : origin === c.env.CLOUD_WEB_ORIGIN,
 }));
+app.route("/api/suggestions", suggestionsHttp);
 app.route("/api/billing", billing);
 app.get("/api/", (c) => c.json({ user: c.get("session").user }));
 

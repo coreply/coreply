@@ -24,6 +24,9 @@
       "migrations_dir": "drizzle",
     },
   ],
+  "kv_namespaces": [
+    { "binding": "SUGGESTION_ACCESS" },
+  ],
   "send_email": [
     {
       "name": "EMAIL",
