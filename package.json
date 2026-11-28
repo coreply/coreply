@@ -9,6 +9,7 @@
     "zip:extension": "pnpm --filter coreply-app build && pnpm --filter coreply-browser-extension zip",
     "run:extension": "pnpm --filter coreply-app build && pnpm --filter coreply-browser-extension dev",
     "run:android:rc": "pnpm --filter coreply-wrapper build --mode development && variant=rc pnpm --filter coreply-app run:android",
+    "run:android:rc:prod": "pnpm --filter coreply-wrapper build && variant=rc pnpm --filter coreply-app run:android",
     "run:android:web": "pnpm --filter coreply-wrapper build --mode development && variant=web pnpm --filter coreply-app run:android",
     "typecheck": "pnpm -r --filter ./libcoreply --filter ./coreply-shared-components --filter ./coreply-wrapper --filter ./coreply-app typecheck"
   }
