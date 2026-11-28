@@ -90,7 +90,7 @@ describe("StatefulAIProviderInstance", () => {
     ]);
 
     expect(provider.stateful).toBe(true);
-    expect(provider.name).toBe(statelessProvider.name);
+    expect(statelessProvider.name).toBe(`${provider.name} (Deprecated)`);
     expect(statelessProvider.stateful).toBe(false);
     expect(provider.settingsSchema.safeParse(config).success).toBe(true);
     expect(instance).toBeInstanceOf(StatefulAIProviderInstance);

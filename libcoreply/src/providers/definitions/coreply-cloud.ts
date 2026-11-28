@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { CoreplyContext } from "../../context";
 import { CoreplyCloudStatefulInstance } from "../coreply-cloud-stateful";
+import { CoreplyCloudHttpInstance } from "../coreply-cloud-http";
 import { structuredContextProfileSettingsSchema } from "../definition";
 import type { ProviderInstanceOptions } from "../instance";
 import { StatelessProviderInstance } from "../stateless";
@@ -28,6 +29,18 @@ export const coreplyCloudProvider = {
   },
 };
 
+export const coreplyCloudWebSocketProvider = {
+  name: "Coreply Cloud WebSocket",
+  description: /* i18n */ "Use Coreply Cloud by signing in to your Coreply account.",
+  stateful: true,
+  profileSettingsSchema: structuredContextProfileSettingsSchema,
+  settingsSchema: z.object({}),
+  settingsDefaults: {},
+  createInstance(options?: ProviderInstanceOptions) {
+    return new CoreplyCloudStatefulInstance(options?.cloudUrl);
+  },
+};
+
 export const coreplyCloudStatefulProvider = {
   name: "Coreply Cloud Preview",
   description: /* i18n */ "Use Coreply Cloud by signing in to your Coreply account.",
@@ -36,7 +49,7 @@ export const coreplyCloudStatefulProvider = {
   settingsSchema: z.object({}),
   settingsDefaults: {},
   createInstance(options?: ProviderInstanceOptions) {
-    return new CoreplyCloudStatefulInstance(options?.cloudUrl);
+    return new CoreplyCloudHttpInstance(options?.cloudUrl);
   },
 };
 
