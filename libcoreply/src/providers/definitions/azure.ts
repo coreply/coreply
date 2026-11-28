@@ -1,6 +1,9 @@
 import { createAzure } from "@ai-sdk/azure";
+import type { ModelMessage } from "ai";
 import { z } from "zod";
 import { defineStatelessAIProvider, defineStatefulAIProvider } from "../ai-definition";
+import type { ProviderInstanceOptions } from "../instance";
+import { StatefulAIProviderInstance } from "../stateful";
 import {
   createAISettingsSchema,
   createProviderOptionsSchema,
@@ -34,8 +37,50 @@ const config = {
 };
 
 export const azureProvider = defineStatelessAIProvider(config);
-export const azureStatefulProvider = defineStatefulAIProvider({
-  ...config,
-  settingsSchema: settingsSchema.extend({ generateText: createStatefulGenerateTextSchema() }),
-  settingsDefaults: { ...config.settingsDefaults, generateText: statefulGenerateTextDefaults },
-});
+const statefulSettingsSchema = settingsSchema.extend({ generateText: createStatefulGenerateTextSchema() });
+
+class AzureStatefulProviderInstance extends StatefulAIProviderInstance<z.output<typeof statefulSettingsSchema>> {
+  override async generateMessages(
+    messages: ModelMessage[],
+    providerConfig: Record<string, unknown>,
+    profileSystemPrompt: string | undefined,
+    sessionAffinityId: string,
+    options?: ProviderInstanceOptions,
+  ) {
+    const settings = statefulSettingsSchema.parse(providerConfig);
+    const providerOptions = settings.providerOptions
+      ? JSON.parse(settings.providerOptions)
+      : undefined;
+    return super.generateMessages(
+      messages,
+      {
+        ...settings,
+        providerOptions: JSON.stringify({
+          ...providerOptions,
+          azure: {
+            ...(providerOptions?.azure ?? providerOptions?.openai),
+            promptCacheKey: sessionAffinityId,
+          },
+        }),
+      },
+      profileSystemPrompt,
+      sessionAffinityId,
+      options,
+    );
+  }
+}
+
+export const azureStatefulProvider = {
+  ...defineStatefulAIProvider({
+    ...config,
+    settingsSchema: statefulSettingsSchema,
+    settingsDefaults: { ...config.settingsDefaults, generateText: statefulGenerateTextDefaults },
+  }),
+  createInstance(options?: ProviderInstanceOptions) {
+    return new AzureStatefulProviderInstance(
+      statefulSettingsSchema,
+      config.createModel,
+      options?.onModelResponse,
+    );
+  },
+};

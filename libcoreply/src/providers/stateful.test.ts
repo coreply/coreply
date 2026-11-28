@@ -109,10 +109,44 @@ describe("StatefulAIProviderInstance", () => {
     await instance.request([context], "Hi", config);
 
     expect(generateTextMock.mock.calls[1]?.[0]?.messages).toHaveLength(3);
-    expect(generateTextMock.mock.calls[0]?.[0]?.providerOptions).toEqual(
-      config.providerOptions ? JSON.parse(config.providerOptions) : undefined,
-    );
+    const expectedOptions = config.providerOptions ? JSON.parse(config.providerOptions) : undefined;
+    if (providerId === "azure") {
+      const promptCacheKey = generateTextMock.mock.calls[0]?.[0]?.providerOptions.azure.promptCacheKey;
+      expect(promptCacheKey).toEqual(expect.any(String));
+      expect(generateTextMock.mock.calls[1]?.[0]?.providerOptions.azure.promptCacheKey).toBe(promptCacheKey);
+      expect(generateTextMock.mock.calls[0]?.[0]?.providerOptions).toEqual({
+        ...expectedOptions,
+        azure: { ...expectedOptions.azure, promptCacheKey },
+      });
+    } else {
+      expect(generateTextMock.mock.calls[0]?.[0]?.providerOptions).toEqual(expectedOptions);
+    }
   });
+
+  it.each([undefined, '{"azure":{"reasoningEffort":"none","promptCacheKey":"configured-key"},"other":{"enabled":true}}'])(
+    "uses the caller's Azure session ID while preserving configured options %s",
+    async (providerOptions) => {
+      const provider = providerDefinitions.azureStateful;
+      const instance = provider.createInstance();
+      const response = { text: "Hi there", responseMessages: [] };
+      const onModelResponse = vi.fn();
+      generateTextMock.mockResolvedValueOnce(response);
+
+      await instance.generateMessages([], {
+        ...provider.settingsDefaults,
+        model: "test-model",
+        provider: { apiKey: "test-api-key", baseURL: "https://example.com/v1" },
+        providerOptions,
+      }, undefined, "cloud-session-id", { onModelResponse });
+
+      expect(generateTextMock.mock.calls[0]?.[0]?.providerOptions).toEqual(
+        providerOptions
+          ? { azure: { reasoningEffort: "none", promptCacheKey: "cloud-session-id" }, other: { enabled: true } }
+          : { azure: { promptCacheKey: "cloud-session-id" } },
+      );
+      expect(onModelResponse).toHaveBeenCalledWith(response);
+    },
+  );
 
   it("uses the configured namespace for stateful OpenAI Compatible", async () => {
     const provider = providerDefinitions.openaiCompatibleStateful;
