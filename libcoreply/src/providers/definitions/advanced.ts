@@ -56,7 +56,7 @@ const settingsSchema = z.object({
 });
 
 export const advancedProvider = {
-  name: "Advanced Mode (Deprecated)",
+  name: "Advanced Mode (Legacy)",
   description: /* i18n */ "Uses custom templates to send requests and extract suggestions.",
   stateful: false,
   profileSettingsSchema: structuredContextProfileSettingsSchema,

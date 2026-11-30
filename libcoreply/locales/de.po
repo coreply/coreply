@@ -140,8 +140,8 @@ msgstr "Verwende Coreply mit einem Azure API-Schlüssel. Verwende stattdessen de
 
 #. js-lingui-explicit-id
 #: ../libcoreply/src/providers/definitions/coreply-cloud.ts:17
-msgid "Use Coreply Cloud with a legacy API key. Use the new Coreply Cloud Preview provider instead."
-msgstr "Verwende Coreply Cloud mit einem alten API-Schlüssel. Verwende stattdessen den neuen Anbieter Coreply Cloud Preview."
+msgid "Use Coreply Cloud with a legacy API key. Use the new Coreply Cloud provider instead."
+msgstr "Verwende Coreply Cloud mit einem alten API-Schlüssel. Verwende stattdessen den neuen Anbieter Coreply Cloud."
 
 #. js-lingui-explicit-id
 #: ../libcoreply/src/providers/definitions/coreply-cloud.ts:33

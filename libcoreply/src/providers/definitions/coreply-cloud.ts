@@ -14,8 +14,8 @@ const settingsSchema = z.object({
 });
 
 export const coreplyCloudProvider = {
-  name: "Coreply Cloud (Deprecated)",
-  description: /* i18n */ "Use Coreply Cloud with a legacy API key. Use the new Coreply Cloud Preview provider instead.",
+  name: "Coreply Cloud (Legacy API Key)",
+  description: /* i18n */ "Use Coreply Cloud with a legacy API key. Use the new Coreply Cloud provider instead.",
   stateful: false,
   profileSettingsSchema: structuredContextProfileSettingsSchema,
   settingsSchema,
@@ -42,7 +42,7 @@ export const coreplyCloudWebSocketProvider = {
 };
 
 export const coreplyCloudStatefulProvider = {
-  name: "Coreply Cloud Preview",
+  name: "Coreply Cloud",
   description: /* i18n */ "Use Coreply Cloud by signing in to your Coreply account.",
   stateful: true,
   profileSettingsSchema: structuredContextProfileSettingsSchema,

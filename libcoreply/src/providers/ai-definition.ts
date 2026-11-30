@@ -21,7 +21,7 @@ export function defineStatelessAIProvider<
   Defaults extends Record<string, unknown>,
 >(config: AIProviderConfig<Settings, Defaults>) {
   return {
-    name: `${config.name} (Deprecated)`,
+    name: `${config.name} (Legacy)`,
     description: config.deprecatedDescription,
     stateful: false,
     profileSettingsSchema: mustacheProfileSettingsSchema,

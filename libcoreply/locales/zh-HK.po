@@ -140,8 +140,8 @@ msgstr "使用 Azure API 金鑰搭配 Coreply。 請改用新的 Azure 供應商
 
 #. js-lingui-explicit-id
 #: ../libcoreply/src/providers/definitions/coreply-cloud.ts:17
-msgid "Use Coreply Cloud with a legacy API key. Use the new Coreply Cloud Preview provider instead."
-msgstr "使用舊版 API 金鑰連接 Coreply Cloud。請改用新的 Coreply Cloud Preview 供應商。"
+msgid "Use Coreply Cloud with a legacy API key. Use the new Coreply Cloud provider instead."
+msgstr "使用舊版 API 金鑰連接 Coreply Cloud。請改用新的 Coreply Cloud 供應商。"
 
 #. js-lingui-explicit-id
 #: ../libcoreply/src/providers/definitions/coreply-cloud.ts:33
