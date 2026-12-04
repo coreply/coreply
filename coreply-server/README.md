@@ -14,6 +14,8 @@ Copy `.dev.vars.example` to `.dev.vars` in this package and set:
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `BETTER_AUTH_SECRET`   | Random secret, at least 32 characters. Generate with `openssl rand -base64 32`.                                       |
 | `GOOGLE_CLIENT_ID`     | Google **Web application** OAuth client ID.                                                                           |
+| `GOOGLE_ANDROID_CLIENT_ID` | Google **Android** OAuth client ID for the first signing certificate. |
+| `GOOGLE_ANDROID_CLIENT_ID_2` | Google **Android** OAuth client ID for the second signing certificate. |
 | `GOOGLE_CLIENT_SECRET` | Secret for that Web OAuth client. Server only.                                                                        |
 | `GITHUB_CLIENT_ID`     | GitHub OAuth app client ID.                                                                                           |
 | `GITHUB_CLIENT_SECRET` | GitHub OAuth app client secret. Server only.                                                                          |
@@ -73,13 +75,14 @@ Copy `../coreply-app/.env.example` to `../coreply-app/.env.local`:
 
 Never put `GOOGLE_CLIENT_SECRET` or `BETTER_AUTH_SECRET` in public app variables.
 Rebuild the bundled Android app after changing its environment. The sign-in form
-under API Provider → Coreply Cloud Preview shows a configuration message when
+under API Provider → Coreply Cloud shows a configuration message when
 required app variables are absent. There is no separate account screen.
 
 Android uses `react-native-nitro-google-signin`'s native branded button. Create
-Android OAuth clients in the same Google project for the package and signing
-certificate SHA-1: `app.coreply.coreplyapp.debug` for debug,
-`app.coreply.coreplyapp` for release. Explicit Web client ID configuration means
+one Android OAuth client in the same Google project for each package name and
+signing certificate SHA-1 pair. Use `app.coreply.coreplyapp.debug` for debug and
+`app.coreply.coreplyapp` for release. Set the two Android client IDs on the server
+and keep the Web client ID in the app. Explicit Web client ID configuration means
 no `google-services.json` or Google Services Gradle plugin is needed. Use an
 emulator/device with Google Play services. Rebuild the native app after adding
 the Nitro and SecureStore dependencies; Expo Go cannot run them.
@@ -104,6 +107,48 @@ shows a retry screen instead of assuming the user is signed out. Explicit native
 logout clears the local session through the Expo plugin even if offline.
 
 The conversations are still local demos, not live Cloud completions.
+
+---
+
+## HTTP Cloud suggestions
+
+The `coreplyCloudStateful` provider posts to `/api/suggestions` with the signed-in
+session cookie. Each request contains `sessionAffinityId`, `history`, and `requestInput`.
+History consists of exchanges with `requestInput` and `recordData`, not rendered prompts.
+Inputs contain an initial context snapshot, a strict append delta, or no context
+update, along with current typing and invalid-response/completed-sentence flags.
+
+The client shares context comparison, history reset, prefix validation, and the
+single invalid-response correction retry with the other stateful providers.
+It keeps context/completed-sentence exchanges, but does not accumulate ordinary
+typing-only exchanges. Failed requests do not commit history. Overlapping requests
+cannot commit an older result over a newer history branch.
+
+The Worker renders context and typing templates, reconstructs assistant suggestions
+from history, and makes one model generation per POST. It returns
+`{ "suggestion": "..." }` with the raw model text. The client validates the prefix
+and, when needed, sends the invalid output followed by a correction input in a
+second POST. Transport failures do not automatically replay generation requests.
+The existing snapshot-driven suggestion scheduling is unchanged.
+
+The `SUGGESTION_ACCESS` KV namespace stores approvals keyed by authenticated user
+ID. An approval lasts 120 seconds when remaining credits exceed `0.001`, otherwise
+60 seconds. Reads do not extend the lifetime. Each value includes an explicit
+expiry checked by the Worker. Denials and access-check failures are not cached.
+Authentication still runs on every request, and each generation is metered even
+when its access approval was cached. Cached approvals can temporarily permit
+generation after credits run out; this cache is not a strict spending cap.
+
+The KV binding uses Wrangler automatic provisioning. Local development uses local
+KV; deployment must provision/bind the namespace before serving HTTP suggestions.
+No remote resources are created by the test commands below.
+
+The original WebSocket implementation and `/api/suggestions/ws` route remain.
+Its renamed `coreplyCloudWebSocketProvider` definition is not registered in the
+provider list, so selecting Cloud uses HTTP instead.
+
+Run server tests with `pnpm exec vitest run`. Run transport/history regression
+tests with `pnpm --dir ../libcoreply exec vitest run`.
 
 ---
 

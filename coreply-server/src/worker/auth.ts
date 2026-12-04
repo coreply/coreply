@@ -110,7 +110,11 @@ export const auth = betterAuth({
       clientSecret: env.GITHUB_CLIENT_SECRET,
     },
     google: {
-      clientId: [env.GOOGLE_CLIENT_ID, env.GOOGLE_ANDROID_CLIENT_ID],
+      clientId: [
+        env.GOOGLE_CLIENT_ID,
+        env.GOOGLE_ANDROID_CLIENT_ID,
+        env.GOOGLE_ANDROID_CLIENT_ID_2,
+      ],
       clientSecret: env.GOOGLE_CLIENT_SECRET,
     },
   },

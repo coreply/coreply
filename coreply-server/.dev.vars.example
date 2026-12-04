@@ -2,6 +2,7 @@ BETTER_AUTH_SECRET=replace-with-a-random-secret-at-least-32-characters
 BETTER_AUTH_URL=http://localhost:5173
 GOOGLE_CLIENT_ID=your-web-client-id.apps.googleusercontent.com
 GOOGLE_ANDROID_CLIENT_ID=your-android-client-id.apps.googleusercontent.com
+GOOGLE_ANDROID_CLIENT_ID_2=your-second-android-client-id.apps.googleusercontent.com
 GOOGLE_EXTENSION_CLIENT_ID=your-extension-client-id.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=your-google-web-client-secret
 GITHUB_CLIENT_ID=your-github-client-id
