@@ -24,9 +24,7 @@
       "migrations_dir": "drizzle",
     },
   ],
-  "kv_namespaces": [
-    { "binding": "SUGGESTION_ACCESS" },
-  ],
+  "kv_namespaces": [{ "binding": "SUGGESTION_ACCESS" }],
   "send_email": [
     {
       "name": "EMAIL",
@@ -75,6 +73,7 @@
   "vars": {
     "CHROME_EXTENSION_ID": "chrome-extension://iihjeeccchfjpmdhnnngpiimnmbcfjjc",
     "CLOUD_WEB_ORIGIN": "https://cloud.coreply.app",
+    "HOMEPAGE_ORIGIN": "https://coreply.app",
   },
   /**
    * Service Bindings (communicate between multiple Workers)
