@@ -26,7 +26,9 @@ app.use(
         c.req.path === "/api/suggestions"
           ? cloudOrigins.includes(origin)
           : c.req.path === "/api/demo-suggestions"
-            ? cloudOrigins.includes(origin) || origin === c.env.HOMEPAGE_ORIGIN
+            ? cloudOrigins.includes(origin) ||
+              origin === c.env.HOMEPAGE_ORIGIN ||
+              origin === c.env.HOMEPAGE_ORIGIN_2
             : origin === c.env.CLOUD_WEB_ORIGIN;
       return allowed ? origin : "";
     },

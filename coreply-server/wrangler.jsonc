@@ -74,6 +74,7 @@
     "CHROME_EXTENSION_ID": "chrome-extension://iihjeeccchfjpmdhnnngpiimnmbcfjjc",
     "CLOUD_WEB_ORIGIN": "https://cloud.coreply.app",
     "HOMEPAGE_ORIGIN": "https://coreply.app",
+    "HOMEPAGE_ORIGIN_2": "https://www.coreply.app",
   },
   /**
    * Service Bindings (communicate between multiple Workers)
