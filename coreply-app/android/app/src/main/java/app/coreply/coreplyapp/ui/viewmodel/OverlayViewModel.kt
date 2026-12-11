@@ -199,7 +199,8 @@ class OverlayViewModel : ViewModel() {
             Bundle(),
         )
         if (!refreshResult || input.extraRenderingInfo == null) return fallback
-        return input.extraRenderingInfo!!.textSizeInPx
+        val textSize = input.extraRenderingInfo!!.textSizeInPx
+        return if (textSize == -1f) fallback else textSize
     }
 
     private fun fetchCharLocation(input: AccessibilityNodeInfo): Pair<Rect, AppSupportStatus>? {
