@@ -83,7 +83,7 @@ companies._
 
 #### Coreply Cloud
 
-Sign up and get an access key from [Coreply Cloud](https://coreply.up.nadles.com/), and paste it in
+Sign up and get an access key from [Coreply Cloud](https://cloud.coreply.app/), and paste it in
 the app.
 
 #### Third-party Providers
