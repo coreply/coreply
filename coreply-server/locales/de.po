@@ -47,6 +47,12 @@ msgstr "Monatliche Zahlung"
 msgid "Billed quarterly"
 msgstr "Vierteljährliche Zahlung"
 
+#. Total charged every three months for the Plus subscription
+#. placeholder {0}: new Intl.NumberFormat(i18n.locale, { maximumFractionDigits: 2 }).format(plan.price.amount)
+#: src/react-app/routes/billing.tsx:104
+msgid "Billed US${0} every 3 months"
+msgstr "Alle 3 Monate werden US${0} berechnet"
+
 #. Cloud subscription and payments page title and sidebar link
 #: src/react-app/routes/billing.tsx:71
 msgid "Billing"

@@ -47,6 +47,12 @@ msgstr "按月收費"
 msgid "Billed quarterly"
 msgstr "按季收費"
 
+#. Total charged every three months for the Plus subscription
+#. placeholder {0}: new Intl.NumberFormat(i18n.locale, { maximumFractionDigits: 2 }).format(plan.price.amount)
+#: src/react-app/routes/billing.tsx:104
+msgid "Billed US${0} every 3 months"
+msgstr "每 3 個月收取 US${0}"
+
 #. Cloud subscription and payments page title and sidebar link
 #: src/react-app/routes/billing.tsx:71
 msgid "Billing"
