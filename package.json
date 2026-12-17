@@ -4,13 +4,27 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "build": "pnpm -r --filter ./libcoreply --filter ./coreply-shared-components --filter ./coreply-wrapper --filter ./coreply-app build",
-    "build:wrapper": "pnpm --filter coreply-wrapper build",
     "build:extension": "pnpm --filter coreply-app build && pnpm --filter coreply-browser-extension build",
-    "zip:extension": "pnpm --filter coreply-app build && pnpm --filter coreply-browser-extension zip",
+    "build:extension:local": "pnpm with:local pnpm run build:extension",
+    "build:extension:prod": "pnpm with:prod pnpm run build:extension",
+    "build:wrapper": "pnpm --filter coreply-wrapper build",
+    "run:android:rc": "pnpm --filter coreply-wrapper build && pnpm --filter coreply-app run:android -PbillingVariant=rc",
+    "run:android:rc:local": "pnpm with:local pnpm run run:android:rc",
+    "run:android:rc:prod": "pnpm with:prod pnpm run run:android:rc",
+    "run:android:web": "pnpm --filter coreply-wrapper build && pnpm --filter coreply-app run:android -PbillingVariant=web",
+    "run:android:web:local": "pnpm with:local pnpm run run:android:web",
+    "run:android:web:prod": "pnpm with:prod pnpm run run:android:web",
     "run:extension": "pnpm --filter coreply-app build && pnpm --filter coreply-browser-extension dev",
-    "run:android:rc": "pnpm --filter coreply-wrapper build --mode development && variant=rc pnpm --filter coreply-app run:android",
-    "run:android:rc:prod": "pnpm --filter coreply-wrapper build && variant=rc pnpm --filter coreply-app run:android",
-    "run:android:web": "pnpm --filter coreply-wrapper build --mode development && variant=web pnpm --filter coreply-app run:android",
-    "typecheck": "pnpm -r --filter ./libcoreply --filter ./coreply-shared-components --filter ./coreply-wrapper --filter ./coreply-app typecheck"
+    "run:extension:local": "pnpm with:local pnpm run run:extension",
+    "run:extension:prod": "pnpm with:prod pnpm run run:extension",
+    "typecheck": "pnpm -r --filter ./libcoreply --filter ./coreply-shared-components --filter ./coreply-wrapper --filter ./coreply-app typecheck",
+    "with:local": "dotenvx run -f coreply-app/.env.development,coreply-wrapper/.env.development,coreply-browser-extension/.env.development --",
+    "with:prod": "dotenvx run -f coreply-app/.env.production,coreply-wrapper/.env.production,coreply-browser-extension/.env.production --",
+    "zip:extension": "pnpm --filter coreply-app build && pnpm --filter coreply-browser-extension zip",
+    "zip:extension:local": "pnpm with:local pnpm run zip:extension",
+    "zip:extension:prod": "pnpm with:prod pnpm run zip:extension"
+  },
+  "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2"
   }
 }

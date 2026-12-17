@@ -22,12 +22,12 @@ android {
     }
     buildTypes {
         debug {
-            buildConfigField("String", "COREPLY_CLOUD_ORIGIN", '"http://localhost:5173"')
+            buildConfigField("String", "COREPLY_CLOUD_ORIGIN", '"' + providers.environmentVariable("EXPO_PUBLIC_COREPLY_CLOUD_URL").orElse("http://localhost:5173").get() + '"')
             applicationIdSuffix = ""
             versionNameSuffix = "-debug"
         }
         release {
-            buildConfigField("String", "COREPLY_CLOUD_ORIGIN", '"https://cloud.coreply.app"')
+            buildConfigField("String", "COREPLY_CLOUD_ORIGIN", '"' + providers.environmentVariable("EXPO_PUBLIC_COREPLY_CLOUD_URL").orElse("https://cloud.coreply.app").get() + '"')
             minifyEnabled = true
             shrinkResources = true
             proguardFiles(
@@ -70,6 +70,7 @@ dependencies {
 }
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
+def billingVariant = providers.gradleProperty("billingVariant")
 react {
     entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", projectRoot, "android", "absolute"].execute(null, rootDir).text.trim())
     reactNativeDir = new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim()).getParentFile().getAbsoluteFile()
@@ -87,15 +88,15 @@ react {
     autolinkLibrariesWithApp()
 }
 
-// React Native sets devEnabled when it registers the bundle task.
-gradle.projectsEvaluated {
-    tasks.named("createBundleDebugJsAndAssets", com.facebook.react.tasks.BundleHermesCTask).configure {
-        devEnabled.set(true)
-    }
-}
-
 tasks.withType(com.facebook.react.tasks.BundleHermesCTask).configureEach {
-    inputs.property("billingVariant", providers.environmentVariable("variant").orElse("rc"))
+    inputs.property("billingVariant", billingVariant)
+    [
+        "EXPO_PUBLIC_COREPLY_CLOUD_URL",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID",
+        "EXPO_PUBLIC_REVENUECAT_API_KEY",
+    ].each { name ->
+        inputs.property(name, providers.environmentVariable(name).orElse(""))
+    }
     ["libcoreply", "coreply-shared-components"].each { packageName ->
         inputs.files(fileTree(new File(rootDir, "../../${packageName}")) {
             include("src/**")

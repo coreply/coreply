@@ -94,7 +94,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
-    "build": "pnpm run i18n:compile && variant=web expo export --platform web --output-dir ../coreply-browser-extension/entrypoints/popup/ --clear"
+    "build": "pnpm run i18n:compile && expo export --platform web --output-dir ../coreply-browser-extension/entrypoints/popup/ --clear"
   },
   "private": true
 }

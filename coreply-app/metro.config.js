@@ -1,16 +1,14 @@
 const { getDefaultConfig } = require("expo/metro-config");
 const { withUniwindConfig } = require("uniwind/metro");
 const path = require("path");
+const billingVariant = require("./billing-variant");
 
 const config = getDefaultConfig(__dirname);
-const variant = process.env.variant || "rc";
-if (variant !== "web" && variant !== "rc") {
-  throw new Error('variant must be "web" or "rc"');
-}
 const previousResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   const resolve = previousResolveRequest || context.resolveRequest;
   if (moduleName === "#manage-subscription") {
+    const variant = platform === "android" ? billingVariant() : "web";
     return resolve(
       context,
       path.resolve(__dirname, `src/billing/manageSubscription.${variant}.ts`),

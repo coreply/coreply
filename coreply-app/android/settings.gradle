@@ -34,9 +34,9 @@ plugins {
     id("expo-autolinking-settings")
 }
 
-def billingVariant = System.getenv("variant") ?: "rc"
+def billingVariant = providers.gradleProperty("billingVariant").get()
 if (!(billingVariant in ["web", "rc"])) {
-  throw new GradleException('variant must be "web" or "rc"')
+  throw new GradleException('billingVariant must be "web" or "rc"')
 }
 def variantFile = file("build/generated/coreply-billing-variant.txt")
 variantFile.parentFile.mkdirs()
@@ -45,7 +45,7 @@ if (!variantFile.exists() || variantFile.text != billingVariant) {
 }
 extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
   ex.autolinkLibrariesFromCommand(expoAutolinking.rnConfigCommand, file(".."), files(
-    "../package.json", "../react-native.config.js", "../../pnpm-lock.yaml", variantFile
+    "../package.json", "../react-native.config.js", "../billing-variant.js", "../../pnpm-lock.yaml", variantFile
   ))
 }
 expoAutolinking.useExpoModules()
