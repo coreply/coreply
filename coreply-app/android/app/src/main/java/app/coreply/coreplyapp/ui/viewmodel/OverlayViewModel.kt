@@ -118,7 +118,7 @@ class OverlayViewModel : ViewModel() {
 
                 // Step 1: Try existing node via char-location extra data
                 var charResult: Pair<Rect, AppSupportStatus>? = null
-                if (input != null && input.refresh() && input.isFocused) {
+                if (input != null && input.refresh() && isValidInput(input, root)) {
                     charResult = fetchCharLocation(input)
                     if (charResult == null) {
                         input.recycle()
@@ -136,7 +136,7 @@ class OverlayViewModel : ViewModel() {
                 // Step 2: Find new node if needed
                 if (input == null) {
                     input = root?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
-                    if (input == null) {
+                    if (input == null || !isValidInput(input, root)) {
                         disable()
                         return false
                     }
@@ -191,6 +191,9 @@ class OverlayViewModel : ViewModel() {
             }
         }
     }
+
+    private fun isValidInput(input: AccessibilityNodeInfo, root: AccessibilityNodeInfo?): Boolean =
+        input.isFocused && input.isVisibleToUser && input.isEditable && input.windowId == root?.windowId
 
     private fun fetchTextSize(input: AccessibilityNodeInfo, fallback: Float): Float {
         if (Build.VERSION.SDK_INT < 30) return fallback

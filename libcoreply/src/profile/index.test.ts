@@ -30,6 +30,42 @@ describe("WhatsApp web chat extractor", () => {
   });
 });
 
+describe("Instagram Android chat extractor", () => {
+  const extractor = jsonata(getProfile("com.instagram.android").contextExtractors[0].extractor);
+  const composer = { id: "com.instagram.android:id/row_thread_composer_edittext" };
+  const question = {
+    className: "android.widget.TextView", isVisibleToUser: true,
+    text: "What is your fav color?", bounds: { left: 147, right: 633, top: 1219 },
+  };
+  const reply = { ...question, text: "Blue", bounds: { left: 820, right: 1059, top: 1400 } };
+  const legacy = {
+    id: "com.instagram.android:id/message_list",
+    children: [
+      { ...reply, id: "com.instagram.android:id/direct_text_message_text_view" },
+      { className: "com.facebook.compose.view.MetaComposeView", children: [{ children: [question] }] },
+    ],
+  };
+  const compose = {
+    id: "com.instagram.android:id/direct_thread_lazy_column_host",
+    children: [{ children: [{ children: [
+      { children: [reply] },
+      { children: [{ children: [{ ...question, text: "coreply.app" }] }] },
+      { children: [question, { ...question, text: "Tap and hold to react" }] },
+    ] }] }],
+  };
+
+  it.each([legacy, compose])("extracts ordered turns from $id", async (list) => {
+    const snapshot = { bounds: { left: 0, right: 1080 }, children: [list, composer] };
+    expect(await extractor.evaluate(snapshot)).toEqual({
+      type: "chat", label: "messages", snapshotFrequency: "active", turns: [
+        { sender: "Others", userSent: false, messages: [{ body: question.text }] },
+        { sender: "Me", userSent: true, messages: [{ body: reply.text }] },
+      ],
+    });
+    expect(await extractor.evaluate({ children: [list] })).toBeNull();
+  });
+});
+
 describe("Instagram web chat extractor", () => {
   it("extracts incoming and outgoing text and tracks composer focus", async () => {
     const extractor = jsonata(getProfile("instagram-web-chat").contextExtractors[0].extractor);

@@ -408,20 +408,32 @@ const templateGroups: TemplateGroup[] = [
           `(
             $rootBounds := $.bounds;
             $hasInput := $count($.**[id = "com.instagram.android:id/row_thread_composer_edittext"]) > 0;
-            $messageList := $.**[id = "com.instagram.android:id/message_list"][0];
-            $directMessages := $messageList.**[
-              id = "com.instagram.android:id/direct_text_message_text_view" and
-              isVisibleToUser = true and
-              text != null and
-              $trim(text) != ""
-            ];
-            $metaMessages := $messageList.**[className = "com.facebook.compose.view.MetaComposeView"].**[
-              className = "android.widget.TextView" and
-              isVisibleToUser = true and
-              text != null and
-              $trim(text) != ""
-            ];
-            $messages := $append($directMessages, $metaMessages);
+            $composeHost := $.**[id = "com.instagram.android:id/direct_thread_lazy_column_host"][0];
+            $messages := $exists($composeHost) ? (
+              $rows := $composeHost.children.children.children;
+              /* Select the first direct text child per row to skip the reaction hint. */
+              [$rows.children[
+                className = "android.widget.TextView" and
+                isVisibleToUser = true and
+                text != null and
+                $trim(text) != ""
+              ][0]]
+            ) : (
+              $messageList := $.**[id = "com.instagram.android:id/message_list"][0];
+              $directMessages := $messageList.**[
+                id = "com.instagram.android:id/direct_text_message_text_view" and
+                isVisibleToUser = true and
+                text != null and
+                $trim(text) != ""
+              ];
+              $metaMessages := $messageList.**[className = "com.facebook.compose.view.MetaComposeView"].**[
+                className = "android.widget.TextView" and
+                isVisibleToUser = true and
+                text != null and
+                $trim(text) != ""
+              ];
+              $append($directMessages, $metaMessages)
+            );
             $result := $not($hasInput) ? null : (
               $count($messages) = 0 ? {"type": "chat", "label": "messages", "snapshotFrequency": "active", "turns": []} : (
                 $sorted := $sort($messages, function($a, $b) { $a.bounds.top > $b.bounds.top });
