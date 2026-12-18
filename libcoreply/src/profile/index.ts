@@ -409,41 +409,61 @@ const templateGroups: TemplateGroup[] = [
             $rootBounds := $.bounds;
             $hasInput := $count($.**[id = "com.instagram.android:id/row_thread_composer_edittext"]) > 0;
             $composeHost := $.**[id = "com.instagram.android:id/direct_thread_lazy_column_host"][0];
-            $messages := $exists($composeHost) ? (
-              $rows := $composeHost.children.children.children;
-              /* Select the first direct text child per row to skip the reaction hint. */
-              [$rows.children[
-                className = "android.widget.TextView" and
-                isVisibleToUser = true and
-                text != null and
-                $trim(text) != ""
-              ][0]]
-            ) : (
-              $messageList := $.**[id = "com.instagram.android:id/message_list"][0];
-              $directMessages := $messageList.**[
-                id = "com.instagram.android:id/direct_text_message_text_view" and
-                isVisibleToUser = true and
-                text != null and
-                $trim(text) != ""
+            $messageList := $.**[id = "com.instagram.android:id/message_list"][0];
+            $width := $rootBounds.right - $rootBounds.left;
+            $visibleText := function($n) {
+              $n.isVisibleToUser and $type($n.text) = "string" and $trim($n.text) != ""
+            };
+            $height := function($n) { $n.bounds.bottom - $n.bounds.top };
+            $composeRow := function($row) {(
+              /* A reply preview is nested between the header and the body.
+                 Never compare its height with the height of the body. */
+              $preview := ($row.children.children.children[
+                className = "android.widget.TextView" and $visibleText($)
+              ])[-1];
+              $texts := $row.children[
+                className = "android.widget.TextView" and $visibleText($) and
+                ($not($exists($preview)) or bounds.top > $preview.bounds.top) and
+                $not(bounds.right - bounds.left > $width * 0.9 and
+                  $abs(bounds.left + bounds.right - $rootBounds.left - $rootBounds.right) < $width * 0.05)
               ];
-              $metaMessages := $messageList.**[className = "com.facebook.compose.view.MetaComposeView"].**[
-                className = "android.widget.TextView" and
-                isVisibleToUser = true and
-                text != null and
-                $trim(text) != ""
-              ];
-              $append($directMessages, $metaMessages)
-            );
+              /* The bubble is usually taller than the name above or the hint below. */
+              $body := $reduce($texts, function($best, $next) {
+                $height($next) > $height($best) ? $next : $best
+              });
+              $mention := ($row.children.children[
+                className = "android.widget.Button" and isVisibleToUser and
+                $contains(contentDescription, /^@/) and
+                ($not($exists($preview)) or bounds.top > $preview.bounds.top)
+              ])[0];
+              $exists($body) ? {"bounds": $body.bounds, "body": $body.text, "quote": $preview.text} :
+              $exists($mention) ? {"bounds": $mention.bounds, "body": $mention.contentDescription, "quote": $preview.text}
+            )};
+            $messages := $exists($composeHost) ? [
+              $composeHost.children.children.children.$composeRow($)
+            ] : [
+              $messageList.**[className = "com.facebook.compose.view.MetaComposeView"].children.$composeRow($),
+              $messageList.children.(
+                $body := ($.**[id = "com.instagram.android:id/direct_text_message_text_view" and $visibleText($)])[0];
+                $quote := $exists($.**[id = "com.instagram.android:id/direct_context_reply_context_info_text_view"]) ?
+                  ($.**[id = "com.instagram.android:id/direct_expandable_text_message_text_view" and $visibleText($)])[0];
+                $exists($body) ? {"bounds": $body.bounds, "body": $body.text, "quote": $quote.text}
+              )
+            ];
             $result := $not($hasInput) ? null : (
               $count($messages) = 0 ? {"type": "chat", "label": "messages", "snapshotFrequency": "active", "turns": []} : (
                 $sorted := $sort($messages, function($a, $b) { $a.bounds.top > $b.bounds.top });
-                $turns := [$map($sorted, function($message) {
+                $turns := [$map($sorted, function($message) {(
+                  $left := $message.bounds.left - $rootBounds.left;
+                  $right := $rootBounds.right - $message.bounds.right;
+                  /* Received bubbles reserve the avatar gutter even without an avatar. */
+                  $sent := $right < $left and ($right < $width * 0.05 or $left > $width * 0.18);
                   {
-                    "sender": (($message.bounds.left + $message.bounds.right) / 2) > (($rootBounds.left + $rootBounds.right) / 2) ? "Me" : "Others",
-                    "userSent": (($message.bounds.left + $message.bounds.right) / 2) > (($rootBounds.left + $rootBounds.right) / 2),
-                    "messages": [{"body": $message.text}]
+                    "sender": $sent ? "Me" : "Others",
+                    "userSent": $sent,
+                    "messages": [{"body": $message.body, "quote": $message.quote}]
                   }
-                })];
+                )})];
                 {"type": "chat", "label": "messages", "snapshotFrequency": "active", "turns": $turns}
               )
             );

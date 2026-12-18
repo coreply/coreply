@@ -65,6 +65,7 @@ function flattenToMessages(turns: ChatTurn[]): MessageWithSender[] {
 
 function messagesMatch(left: MessageWithSender, right: MessageWithSender): boolean {
   if (left.body !== right.body) return false;
+  if (left.quote && right.quote && left.quote !== right.quote) return false;
   if (left.time && right.time && left.time !== right.time) return false;
   if (left.sender && right.sender && left.sender !== right.sender) return false;
   return left.userSent === right.userSent;
@@ -203,7 +204,7 @@ export class ChatContextImpl
   contextTemplate =
     "{{#data.turns}}{{#messages}}{{>item}}{{/messages}}{{/data.turns}}";
   contextTemplatePartial =
-    "{{#userSent}}Message I sent:\n{{body}}\n{{/userSent}}{{^userSent}}{{#sender}}Message I received from {{sender}}:\n{{/sender}}{{^sender}}Message I received:\n{{/sender}}{{body}}\n{{/userSent}}";
+    "{{#userSent}}Message I sent:\n{{/userSent}}{{^userSent}}{{#sender}}Message I received from {{sender}}:\n{{/sender}}{{^sender}}Message I received:\n{{/sender}}{{/userSent}}{{#quote}}Quoting: {{.}}\n{{/quote}}{{body}}\n";
 
   constructor(
     profile: Profile,
@@ -265,7 +266,12 @@ export class ChatContextImpl
           : incomingAfter;
 
       // Merge and rebuild turns
-      const mergedMsgs = [...before, ...anchor, ...after];
+      // Scrolling can reveal a previously clipped reply preview.
+      const matched = anchor.map((msg, index) => {
+        const incoming = incomingMsgs[incomingBefore.length + index];
+        return incoming.quote && !msg.quote ? { ...msg, quote: incoming.quote } : msg;
+      });
+      const mergedMsgs = [...before, ...matched, ...after];
       const mergedTurns = rebuildTurns(mergedMsgs);
       const shouldClearSuggestions = shouldClearSuggestionsAfterMerge(
         existingMsgs,

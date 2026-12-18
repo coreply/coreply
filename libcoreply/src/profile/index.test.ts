@@ -54,6 +54,47 @@ describe("Instagram Android chat extractor", () => {
     ] }] }],
   };
 
+  const text = (value: string, top: number, height: number, left = 168, right = 600) => ({
+    ...question, text: value, bounds: { top, bottom: top + height, left, right },
+  });
+  const wrap = (...children: object[]) => ({ children });
+  const extract = async (list: object) => (await extractor.evaluate({
+    bounds: { left: 0, right: 1080 }, children: [list, composer],
+  })).turns;
+
+  it.each([legacy.id, compose.id])("separates bodies from group labels, previews and hints in %s", async (id) => {
+    const rows = [
+      wrap(wrap(wrap(text("media attribution", 271, 36)))),
+      wrap(text("A replied to B", 1167, 49, 216, 907), wrap(wrap(text("Long quote", 1270, 200))), text("OK", 1500, 130)),
+      wrap(text("02:06", 1650, 42, 24, 1056)),
+      wrap(text("B replied to A", 1700, 49), wrap(wrap(text("OK", 1780, 61))), wrap({
+        className: "android.widget.Button", contentDescription: "@alex", isVisibleToUser: true,
+        bounds: { left: 204, right: 548, top: 1882, bottom: 2001 },
+      })),
+      wrap(text("Name", 2010, 49), text("02:06", 2070, 102), text("Tap and hold to react", 2180, 38)),
+      wrap(text("Wide incoming bubble", 2240, 102, 147, 980)),
+    ];
+    const children = id === compose.id ? [wrap(wrap(...rows))] : rows.map(row => ({
+      className: "com.facebook.compose.view.MetaComposeView", children: [row],
+    }));
+    expect(await extract({ id, children })).toEqual([
+      { body: "OK", quote: "Long quote" }, { body: "@alex", quote: "OK" },
+      { body: "02:06" }, { body: "Wide incoming bubble" },
+    ].map(message => ({ sender: "Others", userSent: false, messages: [message] })));
+  });
+
+  it("pairs native previews with the body in the same row", async () => {
+    const native = (body: typeof question, quote: string) => wrap(
+      { id: "com.instagram.android:id/direct_context_reply_context_info_text_view" },
+      wrap({ ...question, text: quote, id: "com.instagram.android:id/direct_expandable_text_message_text_view" }),
+      wrap({ ...body, id: "com.instagram.android:id/direct_text_message_text_view" }),
+    );
+    expect(await extract({ id: legacy.id, children: [native(question, "First"), native(reply, question.text)] })).toEqual([
+      { sender: "Others", userSent: false, messages: [{ body: question.text, quote: "First" }] },
+      { sender: "Me", userSent: true, messages: [{ body: reply.text, quote: question.text }] },
+    ]);
+  });
+
   it.each([legacy, compose])("extracts ordered turns from $id", async (list) => {
     const snapshot = { bounds: { left: 0, right: 1080 }, children: [list, composer] };
     expect(await extractor.evaluate(snapshot)).toEqual({

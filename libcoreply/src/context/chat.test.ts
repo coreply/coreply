@@ -37,6 +37,17 @@ const flattenedBodies = (context: ChatContextImpl) =>
   );
 
 describe("ChatContextImpl.tryUpdate", () => {
+  it("keeps a reply preview across partial snapshots and renders it with the body", () => {
+    const context = makeContext("profile", turn(true, "Me", "Blue"));
+    const quoted = (quote: string) => new ChatContextImpl(makeProfile("profile"), {
+      turns: [{ userSent: true, messages: [{ body: "Blue", quote }] }],
+    });
+    expect(context.tryUpdate(quoted("Favorite color?"))).toBe(true);
+    expect(context.tryUpdate(makeContext("profile", turn(true, "Me", "Blue")))).toBe(true);
+    expect(context.renderPrompt()).toBe("Message I sent:\nQuoting: Favorite color?\nBlue\n");
+    expect(context.tryUpdate(quoted("Which shirt?"))).toBe(false);
+  });
+
   it("renders the default chat prompt exactly", () => {
     const context = new ChatContextImpl(makeProfile("profile"), {
       turns: [
