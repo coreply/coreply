@@ -511,7 +511,7 @@ export default function SettingsScreen() {
                     <Text className="mb-2 text-lg px-3 font-semibold">
                       <Trans>About & Support</Trans>
                     </Text>
-                    <View className="px-3 pb-3 gap-2">
+                    <View className="px-3 pb-3">
                       <Button
                         variant="ghost"
                         className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
@@ -529,7 +529,7 @@ export default function SettingsScreen() {
                       </Button>
                       <Button
                         variant="ghost"
-                        className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
                         onPress={() =>
                           openExternalUrl("https://instagram.com/coreply.app")
                         }
@@ -544,7 +544,7 @@ export default function SettingsScreen() {
                       </Button>
                       <Button
                         variant="ghost"
-                        className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
                         onPress={() =>
                           openExternalUrl("https://t.me/coreplyappgroup")
                         }
@@ -559,7 +559,7 @@ export default function SettingsScreen() {
                       </Button>
                       <Button
                         variant="ghost"
-                        className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
                         onPress={() =>
                           openExternalUrl("https://discord.gg/zCsQKmTFTk")
                         }
@@ -574,7 +574,7 @@ export default function SettingsScreen() {
                       </Button>
                       <Button
                         variant="ghost"
-                        className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
                         onPress={() =>
                           openExternalUrl("mailto:hello@coreply.app")
                         }
@@ -589,7 +589,7 @@ export default function SettingsScreen() {
                       </Button>
                       <Button
                         variant="ghost"
-                        className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
                         onPress={() => openExternalUrl("https://coreply.app")}
                       >
                         <Text className="text-base text-foreground font-medium">
