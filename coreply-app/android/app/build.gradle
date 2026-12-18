@@ -71,6 +71,10 @@ dependencies {
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
 def billingVariant = providers.gradleProperty("billingVariant")
+if (billingVariant.get() == "rc") {
+    apply from: "meta-events.gradle"
+}
+
 react {
     entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", projectRoot, "android", "absolute"].execute(null, rootDir).text.trim())
     reactNativeDir = new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim()).getParentFile().getAbsoluteFile()

@@ -1,0 +1,25 @@
+// Applied only for RevenueCat builds. Forks can build without a Meta account.
+def appId = providers.environmentVariable("META_APP_ID").getOrElse("").trim()
+def clientToken = providers.environmentVariable("META_CLIENT_TOKEN").getOrElse("").trim()
+if (!appId && !clientToken) {
+    return
+}
+if (!(appId ==~ /[0-9]+/) || !clientToken) {
+    throw new GradleException("Set both a numeric META_APP_ID and META_CLIENT_TOKEN, or omit both.")
+}
+
+dependencies {
+    implementation("com.facebook.android:facebook-core:19.0.1")
+}
+android {
+    defaultConfig {
+        manifestPlaceholders += [metaAppId: appId, metaClientToken: clientToken]
+    }
+    // billingVariant is a project property, not an Android product flavor.
+    sourceSets {
+        debug.manifest.srcFile("src/meta/AndroidManifest.xml")
+        release.manifest.srcFile("src/meta/AndroidManifest.xml")
+        main.assets.srcDir("src/meta/assets")
+    }
+    buildTypes.release.proguardFile("src/meta/proguard-rules.pro")
+}
