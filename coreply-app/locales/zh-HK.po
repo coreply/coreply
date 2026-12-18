@@ -11,20 +11,24 @@ msgstr ""
 msgid "(empty)"
 msgstr "（空白）"
 
+#: src/app/index.tsx:512
+msgid "About & Support"
+msgstr ""
+
 #: src/app/accessibility-disclosure.tsx:42
 msgid "Accessibility Service Disclosure"
 msgstr "無障礙服務資料使用聲明"
 
-#: src/app/index.tsx:266
+#: src/app/index.tsx:323
 msgid "Accessibility service is enabled"
 msgstr "無障礙服務已啟用"
 
-#: src/app/cloud-account.tsx:59
+#: src/app/cloud-account.tsx:61
 msgid "Account"
 msgstr "帳戶"
 
-#: src/app/index.tsx:311
-#: src/app/profile.tsx:191
+#: src/app/index.tsx:374
+#: src/app/profile.tsx:189
 msgid "API Provider"
 msgstr "API 供應商"
 
@@ -34,13 +38,13 @@ msgstr "API 供應商"
 
 #. Heading for Android app suggestion settings provided by Coreply
 #: src/app/select-apps.tsx:253
-msgid "Built-in App Profiles"
-msgstr "內置應用程式設定檔"
+#~ msgid "Built-in App Profiles"
+#~ msgstr "內置應用程式設定檔"
 
 #. Heading for profiles provided by Coreply
 #: src/app/select-apps.tsx:250
-msgid "Built-in profiles"
-msgstr ""
+#~ msgid "Built-in profiles"
+#~ msgstr ""
 
 #: src/app/select-apps.tsx:250
 #~ msgid "Built-in profiles can be customized and restored to their defaults."
@@ -48,26 +52,26 @@ msgstr ""
 
 #. Heading for website suggestion settings provided by Coreply
 #: src/app/select-apps.tsx:251
-msgid "Built-in Website Profiles"
-msgstr "內置網站設定檔"
+#~ msgid "Built-in Website Profiles"
+#~ msgstr "內置網站設定檔"
 
-#: src/app/cloud-account.tsx:84
-#: src/app/index.tsx:352
+#: src/app/cloud-account.tsx:86
+#: src/app/index.tsx:431
 msgid "Checking your session..."
 msgstr "正在檢查登入狀態..."
 
-#: src/app/index.tsx:298
+#: src/app/index.tsx:359
 msgid "Choose apps and customize their profiles."
 msgstr "選擇應用程式並自訂其設定檔。"
 
-#: src/app/index.tsx:297
+#: src/app/index.tsx:358
 msgid "Choose websites and customize their profiles."
 msgstr ""
 
 #. Copies default settings from a built-in profile
 #. Copies default settings from a built-in profile
-#: src/app/profile.tsx:115
-#: src/app/profile.tsx:116
+#: src/app/profile.tsx:121
+#: src/app/profile.tsx:122
 msgid "Copy from preset"
 msgstr "從預設設定複製"
 
@@ -76,7 +80,7 @@ msgstr "從預設設定複製"
 msgid "Coreply built-in profiles"
 msgstr "Coreply 內置設定檔"
 
-#: src/app/index.tsx:311
+#: src/app/index.tsx:373
 msgid "Coreply Cloud"
 msgstr "Coreply Cloud"
 
@@ -92,11 +96,11 @@ msgstr "Coreply 與此處列出的應用程式並無關聯，亦未獲其認可�
 msgid "Coreply is not affiliated with or endorsed by the websites listed here. Because third-party websites can change at any time, Coreply may stop working or behave differently even for websites shown as supported."
 msgstr ""
 
-#: src/app/index.tsx:258
+#: src/app/index.tsx:315
 msgid "Coreply is off"
 msgstr "Coreply 已關閉"
 
-#: src/app/index.tsx:258
+#: src/app/index.tsx:314
 msgid "Coreply is on"
 msgstr "Coreply 已開啟"
 
@@ -108,11 +112,11 @@ msgstr "由於每個應用程式的運作方式不同，Coreply 在這些應用�
 msgid "Coreply may not work on these websites, or may behave unexpectedly, because every website is different. If enabled, on-screen content from these websites may be sent to the API service you configured to generate suggestions."
 msgstr ""
 
-#: src/app/index.tsx:392
+#: src/app/index.tsx:471
 msgid "Coreply Settings"
 msgstr "Coreply 設定"
 
-#: src/app/index.tsx:263
+#: src/app/index.tsx:320
 msgid "Coreply suggestions are enabled in this extension"
 msgstr "已在此擴充功能中啟用 Coreply 回覆建議"
 
@@ -128,15 +132,15 @@ msgstr "Coreply 的無障礙服務會讀取畫面上的文字內容、偵測正�
 msgid "Couldn't check your session."
 msgstr "無法確認你的登入狀態。"
 
-#: src/components/get-more-usage-button.tsx:40
+#: src/components/get-more-usage-button.tsx:64
 msgid "Couldn't check your subscription"
 msgstr "無法檢查你的訂閱"
 
-#: src/app/cloud-account.tsx:71
+#: src/app/cloud-account.tsx:73
 msgid "Couldn't open subscription management. Please try again."
 msgstr "無法開啟訂閱管理頁面，請重試。"
 
-#: src/components/get-more-usage-button.tsx:34
+#: src/components/get-more-usage-button.tsx:49
 msgid "Couldn't open the upgrade page. Please try again."
 msgstr "無法開啟升級頁面，請重試。"
 
@@ -151,8 +155,8 @@ msgstr "自訂應用程式設定檔"
 
 #. Heading for profiles without a built-in preset
 #: src/app/select-apps.tsx:272
-msgid "Custom profiles"
-msgstr ""
+#~ msgid "Custom profiles"
+#~ msgstr ""
 
 #. Heading for website suggestion settings created by the user
 #: src/app/select-apps.tsx:275
@@ -167,9 +171,13 @@ msgstr "自訂網站設定檔"
 msgid "Delete All Logs"
 msgstr "刪除所有記錄"
 
-#: src/app/profile.tsx:187
+#: src/app/profile.tsx:185
 msgid "Delete profile"
 msgstr "刪除設定檔"
+
+#: src/app/index.tsx:568
+msgid "Discord Server"
+msgstr ""
 
 #. placeholder {0}: log.durationMs
 #: src/app/troubleshooting-logs.tsx:98
@@ -181,6 +189,10 @@ msgstr "所需時間：{0} 毫秒"
 msgid "Edit {0} profile"
 msgstr "編輯 {0} 的設定檔"
 
+#: src/app/index.tsx:583
+msgid "Email: hello@coreply.app"
+msgstr ""
+
 #. placeholder {0}: app.name
 #: src/app/select-apps.tsx:98
 msgid "Enable {0}"
@@ -191,6 +203,7 @@ msgstr "啟用 {0}"
 #~ msgstr "啟用設定檔後，其內容擷取功能便會在符合條件的網址上執行。修改設定檔不會影響內置的預設設定。"
 
 #: src/app/select-apps.tsx:227
+#: src/app/troubleshooting-logs.tsx:60
 msgid "Error"
 msgstr "錯誤"
 
@@ -225,8 +238,12 @@ msgstr "完成設定並選擇應用程式"
 msgid "Finish setup and select websites"
 msgstr "完成設定並選擇網站"
 
+#: src/app/index.tsx:538
+msgid "Follow on Instagram"
+msgstr ""
+
 #. Button to purchase more Coreply Cloud usage
-#: src/components/get-more-usage-button.tsx:30
+#: src/components/get-more-usage-button.tsx:42
 msgid "Get more usage"
 msgstr "取得更多額度"
 
@@ -239,7 +256,7 @@ msgstr "建議合適：{0}"
 msgid "How your data is shared"
 msgstr "你的資料會如何分享"
 
-#: src/app/accessibility-disclosure.tsx:96
+#: src/app/accessibility-disclosure.tsx:101
 msgid "I Agree & Enable"
 msgstr "同意並啟用"
 
@@ -251,7 +268,7 @@ msgstr "正在載入已安裝的應用程式..."
 msgid "Loading logs..."
 msgstr "正在載入記錄..."
 
-#: src/app/index.tsx:345
+#: src/app/index.tsx:421
 msgid "Manage account"
 msgstr "管理帳戶"
 
@@ -259,11 +276,11 @@ msgstr "管理帳戶"
 #~ msgid "Manage profiles and choose where Coreply runs."
 #~ msgstr "管理設定檔，並選擇在哪些應用程式中使用 Coreply。"
 
-#: src/app/cloud-account.tsx:68
+#: src/app/cloud-account.tsx:70
 msgid "Manage subscription"
 msgstr "管理訂閱"
 
-#: src/components/get-more-usage-button.tsx:41
+#: src/components/get-more-usage-button.tsx:69
 msgid "Manage your existing subscription before purchasing another plan."
 msgstr "購買其他方案前，請先管理現有訂閱。"
 
@@ -285,12 +302,16 @@ msgid "No logs yet"
 msgstr "暫時沒有記錄"
 
 #. Declines enabling the accessibility service for now
-#: src/app/accessibility-disclosure.tsx:104
+#: src/app/accessibility-disclosure.tsx:109
 msgid "Not now"
 msgstr "暫時不要"
 
+#: src/app/index.tsx:596
+msgid "Official Website"
+msgstr ""
+
 #. Button to dismiss a subscription notice
-#: src/components/get-more-usage-button.tsx:43
+#: src/components/get-more-usage-button.tsx:83
 msgid "OK"
 msgstr "確定"
 
@@ -303,7 +324,7 @@ msgstr "新手教學對話"
 #~ msgid "Other Apps"
 #~ msgstr "其他應用程式"
 
-#: src/components/get-more-usage-button.tsx:41
+#: src/components/get-more-usage-button.tsx:74
 msgid "Please check your connection and try again before purchasing."
 msgstr "購買前請檢查網絡連線並重試。"
 
@@ -311,13 +332,13 @@ msgstr "購買前請檢查網絡連線並重試。"
 msgid "Please read the following disclosure carefully."
 msgstr "請仔細閱讀以下資料使用聲明。"
 
-#: src/app/profile.tsx:105
+#: src/app/profile.tsx:111
 msgid "Profile"
 msgstr "設定檔"
 
 #: src/app/select-apps.tsx:210
-msgid "Profiles"
-msgstr "設定檔"
+#~ msgid "Profiles"
+#~ msgstr "設定檔"
 
 #. placeholder {0}: log.providerId
 #: src/app/troubleshooting-logs.tsx:87
@@ -325,7 +346,7 @@ msgid "Provider: {0}"
 msgstr "供應商：{0}"
 
 #. Resets the profile to its default settings
-#: src/app/profile.tsx:172
+#: src/app/profile.tsx:170
 msgid "Reset to default"
 msgstr "還原預設設定"
 
@@ -338,28 +359,32 @@ msgstr "重試"
 msgid "Review and enable accessibility"
 msgstr "閱讀說明並啟用無障礙服務"
 
-#: src/app/index.tsx:417
+#: src/app/index.tsx:497
 msgid "Review recent suggestion fetch details."
 msgstr "查看最近取得回覆建議的詳細記錄。"
 
+#: src/app/index.tsx:342
+#: src/app/index.tsx:354
 #: src/app/select-apps.tsx:210
 msgid "Select Apps"
 msgstr "選擇應用程式"
 
+#: src/app/index.tsx:341
+#: src/app/index.tsx:353
 #: src/app/select-apps.tsx:210
 msgid "Select Websites"
 msgstr "選擇網站"
 
-#: src/app/cloud-account.tsx:74
+#: src/app/cloud-account.tsx:76
 msgid "Sign out"
 msgstr "登出"
 
 #. placeholder {0}: session.user.email
-#: src/app/cloud-account.tsx:61
+#: src/app/cloud-account.tsx:63
 msgid "Signed in as {0}"
 msgstr "已使用 {0} 登入"
 
-#: src/app/cloud-account.tsx:74
+#: src/app/cloud-account.tsx:76
 msgid "Signing out..."
 msgstr "正在登出..."
 
@@ -377,19 +402,23 @@ msgstr "建議：{0}"
 msgid "Tap a suggestion to insert the next word, or hold it to insert the whole suggestion."
 msgstr "輕觸建議可插入下一個字詞，長按可插入整段建議。"
 
-#: src/app/index.tsx:267
+#: src/app/index.tsx:324
 msgid "Tap the toggle to start Coreply"
 msgstr "點按開關以啟動 Coreply"
 
-#: src/app/index.tsx:264
+#: src/app/index.tsx:321
 msgid "Tap the toggle to start Coreply in this extension"
 msgstr "點按開關以在此擴充功能中啟動 Coreply"
+
+#: src/app/index.tsx:553
+msgid "Telegram Discussion"
+msgstr ""
 
 #: src/app/accessibility-disclosure.tsx:72
 msgid "The data described above will be sent to the API or service according to your setup. The purpose of the data collection/sharing described above is to generate context-aware typing suggestions, which is this app's core feature."
 msgstr "上述資料會根據你的設定傳送至相應的 API 或服務。收集及分享這些資料的目的是產生能理解上下文的回覆建議，這亦是本應用程式的核心功能。"
 
-#: src/app/index.tsx:404
+#: src/app/index.tsx:484
 msgid "Troubleshooting"
 msgstr "疑難排解"
 
@@ -412,17 +441,21 @@ msgstr "輸入內容：{0}"
 msgid "Unknown error"
 msgstr "未知錯誤"
 
-#: src/app/index.tsx:381
+#: src/app/index.tsx:457
 msgid "Use an API key or third-party provider"
 msgstr "使用 API 金鑰或第三方供應商"
 
-#: src/app/index.tsx:318
+#: src/app/index.tsx:388
 msgid "Use Coreply Cloud"
 msgstr "使用 Coreply Cloud"
 
-#: src/app/index.tsx:414
+#: src/app/index.tsx:494
 msgid "View Logs"
 msgstr "查看記錄"
+
+#: src/app/index.tsx:523
+msgid "View on GitHub"
+msgstr ""
 
 #: src/app/accessibility-disclosure.tsx:55
 msgid "What data is collected"
@@ -432,6 +465,6 @@ msgstr "會收集哪些資料"
 msgid "Yes"
 msgstr "是"
 
-#: src/components/get-more-usage-button.tsx:40
+#: src/components/get-more-usage-button.tsx:62
 msgid "You already have a subscription"
 msgstr "你已有訂閱"
