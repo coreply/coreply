@@ -9,6 +9,8 @@
 **Coreply** is an open-source Android app providing texting suggestions while you type. It enhances
 your typing experience with intelligent, context-aware suggestions.
 
+The default build excludes Meta App Events. See [optional ad measurement for RevenueCat builds](docs/meta-app-events.md).
+
 <a href="https://play.google.com/store/apps/details?id=app.coreply.coreplyapp">
 <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="60"/>
 </a>

@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- The fb prefix keeps Android from parsing the numeric ID as an integer. -->
+        <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="fb${metaAppId}" />
+        <meta-data android:name="com.facebook.sdk.ClientToken" android:value="${metaClientToken}" />
+        <meta-data android:name="com.facebook.sdk.AutoLogAppEventsEnabled" android:value="true" />
+        <meta-data android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled" android:value="true" />
+        <meta-data android:name="com.facebook.sdk.AutoLogMetaDataEnabled" android:value="false" />
+        <meta-data android:name="com.facebook.sdk.AutoLogProductImprovementEnabled" android:value="false" />
+    </application>
+</manifest>
