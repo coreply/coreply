@@ -22,7 +22,7 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: undefined,
+    providerOptions: '{"mistral": {"reasoningEffort": "low"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createMistral(settings.provider)(settings.model);
