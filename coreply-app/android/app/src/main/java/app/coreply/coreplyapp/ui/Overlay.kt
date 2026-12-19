@@ -315,6 +315,7 @@ class Overlay(
         dummyPaint.textSize = viewModel.uiState.value.inlineTextSize
         val textWidth = dummyPaint.measureText(content.fullText.trimEnd())
         return when {
+            content.type == OverlayContentType.ERROR -> content.fullText.trimEnd()
             preferencesManager.suggestionPresentationTypeState.value == SuggestionPresentationType.INLINE -> ""
             preferencesManager.suggestionPresentationTypeState.value == SuggestionPresentationType.BUBBLE -> content.fullText.trimEnd()
             textWidth > viewModel.uiState.value.chatEntryWidth -> content.fullText.trimEnd()
