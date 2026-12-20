@@ -56,6 +56,10 @@ describe("provider settings contract", () => {
   });
 
   it("preserves service-specific defaults and UI controls", () => {
+    expect(providerDefinitions.mistral.settingsDefaults.providerOptions)
+      .toBe('{"mistral": {"reasoningEffort": "low"}}');
+    expect(providerDefinitions.mistralStateful.settingsDefaults.providerOptions)
+      .toBe('{"mistral": {"reasoningEffort": "low"}}');
     expect(providerDefinitions.googleVertex.settingsDefaults.providerOptions)
       .toBe('{"googleVertex": {"thinkingConfig": {"thinkingLevel": "minimal"}}}');
     expect(providerDefinitions.googleVertexStateful.settingsDefaults.providerOptions)
