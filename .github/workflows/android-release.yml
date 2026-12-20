@@ -7,7 +7,12 @@ on:
         type: choice
         required: true
         options: [apk-artifact, bundle-artifact, github-release, play-internal]
+      reuse_run_id:
+        description: Optional original run ID from its URL for a second destination on this commit
+        type: string
+        required: false
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: android-release
@@ -28,6 +33,22 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Select release number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_ID: ${{ inputs.reuse_run_id }}
+        run: |
+          number=$GITHUB_RUN_NUMBER
+          if [[ -n "$PRIOR_ID" ]]; then
+            [[ "$PRIOR_ID" =~ ^[1-9][0-9]*$ ]]
+            prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_ID")
+            number=$(jq -er --arg sha "$GITHUB_SHA" '
+              select(.head_sha == $sha and .conclusion == "success" and
+                     .path == ".github/workflows/android-release.yml") | .run_number
+            ' <<< "$prior") || { echo "Choose a successful Android run on this commit"; exit 1; }
+            (( number < GITHUB_RUN_NUMBER ))
+          fi
+          echo "RELEASE_NUMBER=$number" >> "$GITHUB_ENV"
       - id: version
         run: |
           : "${EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID:?Set the Google web client ID}"
@@ -35,9 +56,33 @@ jobs:
             echo "Set the public RevenueCat Google Play SDK key"
             exit 1
           fi
-          version=$(awk '/^ *versionName = / {gsub(/"/,"",$3); print $3}' coreply-app/android/app/build.gradle)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][a-zA-Z0-9.-]+)?$ ]]
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          python3 <<'PY'
+          import os, re
+          from pathlib import Path
+
+          gradle = Path("coreply-app/android/app/build.gradle")
+          source = gradle.read_text()
+          def bump(match):
+              return match[1] + str(int(match[2]) + offset)
+
+          offset = int(os.environ["RELEASE_NUMBER"])
+          if offset < 1:
+              raise SystemExit("Invalid release number")
+          for pattern in (r'^( *versionName = "[0-9]+\.[0-9]+\.)([0-9]+)(?="$)',
+                          r'^( *versionCode = )([0-9]+)$'):
+              source, count = re.subn(pattern, bump, source, flags=re.M)
+              if count != 1:
+                  raise SystemExit("Expected one numeric versionCode and one X.Y.Z versionName")
+          version = re.search(r'^ *versionName = "([0-9.]+)"', source, re.M)[1]
+          code = int(re.search(r'^ *versionCode = ([0-9]+)', source, re.M)[1])
+          if code > 2100000000:
+              raise SystemExit("Play versionCode limit exceeded")
+          gradle.write_text(source)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"tag=v{version}", file=output)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Android {version} (code {code}) · Release number {offset}", file=summary)
+          PY
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -132,7 +177,7 @@ jobs:
           TAG: ${{ needs.build.outputs.tag }}
         run: |
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>check.log; then
-            echo "Tag already exists. Bump versionName before releasing."
+            echo "Tag already exists. Start a fresh run without reuse_run_id."
             exit 1
           fi
           grep -q "HTTP 404" check.log || { cat check.log; exit 1; }
