@@ -22,6 +22,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     outputs:
+      number: ${{ steps.release.outputs.number }}
       tag: ${{ steps.version.outputs.tag }}
     env:
       PLAY: ${{ inputs.destination == 'bundle-artifact' || inputs.destination == 'play-internal' }}
@@ -33,7 +34,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Select release number
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
           PRIOR_ID: ${{ inputs.reuse_run_id }}
@@ -42,13 +45,19 @@ jobs:
           if [[ -n "$PRIOR_ID" ]]; then
             [[ "$PRIOR_ID" =~ ^[1-9][0-9]*$ ]]
             prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_ID")
-            number=$(jq -er --arg sha "$GITHUB_SHA" '
-              select(.head_sha == $sha and .conclusion == "success" and
-                     .path == ".github/workflows/android-release.yml") | .run_number
-            ' <<< "$prior") || { echo "Choose a successful Android run on this commit"; exit 1; }
-            (( number < GITHUB_RUN_NUMBER ))
+            jq -e --arg sha "$GITHUB_SHA" '
+              .head_sha == $sha and .conclusion == "success" and
+              .path == ".github/workflows/android-release.yml"
+            ' <<< "$prior" || { echo "Choose a successful Android run on this commit"; exit 1; }
+            jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_ID/jobs")
+            label=$(jq -er '.jobs[] | select(.conclusion == "success" and (.name | startswith("Sign v"))) | .name' <<< "$jobs")
+            [[ "$label" =~ ^Sign[[:space:]]v([0-9]+[.][0-9]+[.][0-9]+)[[:space:]]run[[:space:]]([0-9]+)$ ]]
+            echo "REUSE_VERSION=${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+            number=${BASH_REMATCH[2]}
+            (( number > 0 && number < GITHUB_RUN_NUMBER ))
           fi
           echo "RELEASE_NUMBER=$number" >> "$GITHUB_ENV"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
       - id: version
         run: |
           : "${EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID:?Set the Google web client ID}"
@@ -57,24 +66,34 @@ jobs:
             exit 1
           fi
           python3 <<'PY'
-          import os, re
+          import os, re, subprocess
           from pathlib import Path
 
           gradle = Path("coreply-app/android/app/build.gradle")
           source = gradle.read_text()
-          def bump(match):
-              return match[1] + str(int(match[2]) + offset)
+
+          name_pattern = r'^( *versionName = ")([0-9]+\.[0-9]+\.[0-9]+)"$'
+          code_pattern = r'^( *versionCode = )([0-9]+)$'
+          names = re.findall(name_pattern, source, re.M)
+          codes = re.findall(code_pattern, source, re.M)
+          if len(names) != 1 or len(codes) != 1:
+              raise SystemExit("Expected one numeric versionCode and one X.Y.Z versionName")
+
+          version = os.getenv("REUSE_VERSION")
+          if not version:
+              version = names[0][1]
+              tags = subprocess.check_output(["git", "tag", "--list", "v*"], text=True)
+              stable = [tuple(map(int, tag[1:].split("."))) for tag in tags.splitlines()
+                        if re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag)]
+              latest = max(stable, default=None)
+              if latest and tuple(map(int, version.split("."))) <= latest:
+                  major, minor, patch = latest
+                  version = f"{major}.{minor}.{patch + 1}"
 
           offset = int(os.environ["RELEASE_NUMBER"])
-          if offset < 1:
-              raise SystemExit("Invalid release number")
-          for pattern in (r'^( *versionName = "[0-9]+\.[0-9]+\.)([0-9]+)(?="$)',
-                          r'^( *versionCode = )([0-9]+)$'):
-              source, count = re.subn(pattern, bump, source, flags=re.M)
-              if count != 1:
-                  raise SystemExit("Expected one numeric versionCode and one X.Y.Z versionName")
-          version = re.search(r'^ *versionName = "([0-9.]+)"', source, re.M)[1]
-          code = int(re.search(r'^ *versionCode = ([0-9]+)', source, re.M)[1])
+          code = int(codes[0][1]) + offset
+          source = re.sub(name_pattern, lambda m: m[1] + version + '"', source, flags=re.M)
+          source = re.sub(code_pattern, lambda m: m[1] + str(code), source, flags=re.M)
           if code > 2100000000:
               raise SystemExit("Play versionCode limit exceeded")
           gradle.write_text(source)
@@ -118,6 +137,7 @@ jobs:
           retention-days: 1
 
   sign:
+    name: Sign ${{ needs.build.outputs.tag }} run ${{ needs.build.outputs.number }}
     needs: build
     runs-on: ubuntu-24.04
     environment: ${{ (inputs.destination == 'bundle-artifact' || inputs.destination == 'play-internal') && 'android-play' || 'android-apk' }}
