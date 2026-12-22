@@ -43,7 +43,7 @@ function SuggestionsControl({
       />
       {enabled && matches.length > 0 && (
         <FlatList
-          className="max-h-52 rounded-md border border-input bg-background"
+          className="max-h-52 rounded-md border border-border bg-popover shadow-md shadow-black/5"
           keyboardShouldPersistTaps="handled"
           nestedScrollEnabled
           data={matches}
@@ -51,14 +51,14 @@ function SuggestionsControl({
           renderItem={({ item }) => (
             <Pressable
               accessibilityRole="button"
-              className="px-3 py-2 active:bg-accent hover:bg-accent"
+              className="w-full flex-row items-center rounded-sm py-2 pl-2 pr-8 sm:py-1.5 active:bg-accent hover:bg-accent"
               onPressIn={event => event.preventDefault()}
               onPress={() => {
                 change(item);
                 setQuery(null);
               }}
             >
-              <Text className="text-sm">{item}</Text>
+              <Text className="text-sm text-popover-foreground font-sans">{item}</Text>
             </Pressable>
           )}
         />
