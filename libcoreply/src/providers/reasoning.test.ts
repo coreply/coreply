@@ -18,10 +18,11 @@ describe("model reasoning", () => {
     })));
     const catalog = await fetchProviderModels("openai", new AbortController().signal);
     expect(catalog).toEqual(models);
-    expect(reasoningOptions(catalog.toggle)).toEqual(["provider-default", "none"]);
+    expect(reasoningOptions(catalog.toggle)).toEqual(["provider-default", "none", "minimal", "low", "medium", "high", "xhigh", "max"]);
     expect(reasoningOptions(catalog.both)).toEqual(["provider-default", "none", "low", "high"]);
     expect(reasoningOptions(catalog.plain)).toEqual(["provider-default"]);
-    expect(reasoningOptions(catalog.custom)).toEqual(["provider-default"]);
+    expect(reasoningOptions(catalog.custom)).toEqual(["provider-default", "none", "minimal", "low", "medium", "high", "xhigh", "max"]);
+    expect(reasoningOptions({ reasoning: true, reasoning_options: [{ type: "effort", values: [] }] })).toEqual(reasoningOptions(catalog.custom));
   });
 
   it("round trips custom IDs and unrecognized saved reasoning", () => {

@@ -23,9 +23,14 @@ export async function fetchProviderModels(id: string, signal: AbortSignal): Prom
 }
 
 export function reasoningOptions(model?: ModelCatalog[string]) {
+  if (model?.reasoning === false) return ["provider-default"];
+  const effortOptions = model?.reasoning_options?.filter(option => option.type === "effort") ?? [];
+  if (!effortOptions.some(option => option.values?.length)) {
+    return [...reasoningLevel.options];
+  }
   const options = new Set(["provider-default"]);
-  if (model?.reasoning) {
-    for (const option of model.reasoning_options ?? []) {
+  {
+    for (const option of model?.reasoning_options ?? []) {
       if (option.type === "toggle") options.add("none");
       if (option.type === "effort") {
         for (const value of option.values ?? []) options.add(value);
