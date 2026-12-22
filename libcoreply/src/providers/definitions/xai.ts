@@ -15,6 +15,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object passed directly to AI SDK providerOptions. Include the provider namespace in the object key, for example {"xai": {...}}'));
 
 const config = {
+  modelsDevId: "xai",
   name: "xAI",
   description: /* i18n */ "Use Coreply with an xAI API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with an xAI API key. Use the new xAI provider instead.",
@@ -22,7 +23,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"xai": {"reasoningEffort": "none"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createXai(settings.provider)(settings.model);

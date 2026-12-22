@@ -17,6 +17,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object passed directly to AI SDK providerOptions. Include the provider namespace in the object key, for example {"openrouter": {...}}'));
 
 const config = {
+  modelsDevId: "openrouter",
   name: "OpenRouter",
   description: /* i18n */ "Use Coreply with an OpenRouter API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with an OpenRouter API key. Use the new OpenRouter provider instead.",
@@ -24,7 +25,6 @@ const config = {
   settingsDefaults: {
     provider: { appName: "Coreply", appUrl: "https://coreply.app" },
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"openrouter": {"reasoning": {"enabled": false, "effort": "none"}}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createOpenRouter(settings.provider)(settings.model);

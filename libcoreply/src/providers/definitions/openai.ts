@@ -17,6 +17,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema());
 
 const config = {
+  modelsDevId: "openai",
   name: "OpenAI",
   description: /* i18n */ "Use Coreply with an OpenAI API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with an OpenAI API key. Use the new OpenAI provider instead.",
@@ -24,7 +25,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"openai": {"reasoningEffort": "none"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createOpenAI(settings.provider)(settings.model);

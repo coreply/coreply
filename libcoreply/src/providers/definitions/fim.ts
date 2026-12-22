@@ -10,13 +10,16 @@ const settingsSchema = z.object({
       .describe("Base URL of the Fill-in-the-Middle API endpoint").meta({ isAdvancedSettings: true }),
   }),
   request: z.object({
-    model: z.string().describe("Model ID to use for fill-in-the-middle generation"),
+    model: z.string().describe("Model ID to use for fill-in-the-middle generation")
+      .meta({ control: "suggestions", source: "models" }),
+    reasoning: z.string().optional().meta({ control: "reasoning", enabled: false }),
     temperature: z.number().min(0).max(1).optional()
       .describe("Controls randomness for fill-in-the-middle generation").meta({ isAdvancedSettings: true }),
   }),
 });
 
 export const fimProvider = {
+  modelsDevId: "mistral",
   name: "Mistral Codestral (FIM)",
   description: /* i18n */ "Use a Mistral API key to generate text suggestions with Codestral, a model designed for code completion.",
   stateful: false,

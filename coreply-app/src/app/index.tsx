@@ -279,6 +279,7 @@ export default function SettingsScreen() {
           {fontsLoaded && (
             <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
               <ScrollView
+                keyboardShouldPersistTaps="handled"
                 stickyHeaderIndices={[0]}
                 stickyHeaderHiddenOnScroll={true}
                 className="bg-background"

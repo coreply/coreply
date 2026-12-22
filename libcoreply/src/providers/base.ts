@@ -1,3 +1,4 @@
+import { generationOptions } from "./reasoning";
 import { generateText, type LanguageModel } from "ai";
 import Mustache from "mustache";
 import type { z } from "zod";
@@ -40,9 +41,7 @@ export async function generateStatelessSuggestion(
     prompt: userPrompt,
     ...generateTextSettings,
     instructions,
-    providerOptions: settings.providerOptions
-      ? JSON.parse(settings.providerOptions)
-      : undefined,
+    ...generationOptions(settings, typeof model === "string" ? undefined : model.provider),
   });
 
   return result.text.trim();

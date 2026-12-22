@@ -29,6 +29,7 @@ function safeParseWithCustomStringErrors<T extends Record<string, any>>(
 
 interface SchemaFormProps<T extends Record<string, any>> {
   schema: ZodSchema<T>;
+  config?: Record<string, unknown>;
   uiSchema?: UISchemaElement;
   data: T;
   onChange: (data: T) => void;
@@ -39,6 +40,7 @@ interface SchemaFormProps<T extends Record<string, any>> {
 
 export function SchemaForm<T extends Record<string, any>>({
   schema,
+  config,
   uiSchema,
   data,
   onChange,
@@ -96,6 +98,7 @@ export function SchemaForm<T extends Record<string, any>>({
       <SchemaFields schema={jsonSchema}>
         {(resolvedUiSchema) => (
           <JsonForms
+            config={config}
             schema={jsonSchema}
             uischema={uiSchema ?? resolvedUiSchema}
             data={draftData}
