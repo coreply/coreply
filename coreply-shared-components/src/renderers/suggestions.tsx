@@ -1,7 +1,8 @@
 import { and, rankWith, schemaMatches, uiTypeIs, type ControlProps } from "@jsonforms/core";
 import { withJsonFormsControlProps } from "@jsonforms/react";
-import { useState } from "react";
-import { FlatList, Pressable } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Portal } from "@rn-primitives/portal";
+import { FlatList, Platform, Pressable, View, useWindowDimensions } from "react-native";
 import { Input } from "../components/ui/input";
 import { Text } from "../components/ui/text";
 import { FieldShell } from "./input";
@@ -12,6 +13,22 @@ function SuggestionsControl({
   schema: ControlProps["schema"] & { source?: string; suggestions?: string[]; resetOnChange?: string };
 }) {
   const [query, setQuery] = useState<string | null>(null);
+  const anchor = useRef<React.ComponentRef<typeof View>>(null);
+  const [position, setPosition] = useState<{ x: number; y: number; width: number; height: number }>();
+  const { height: windowHeight } = useWindowDimensions();
+  useEffect(() => {
+    if (query === null) return;
+    let frame = 0;
+    const measure = () => {
+      anchor.current?.measureInWindow((x, y, width, height) => {
+        setPosition(previous => previous && previous.x === x && previous.y === y && previous.width === width && previous.height === height
+          ? previous : { x, y, width, height });
+      });
+      frame = requestAnimationFrame(measure);
+    };
+    measure();
+    return () => cancelAnimationFrame(frame);
+  }, [query === null]);
   if (!visible) return null;
   const options: string[] = config?.suggestions?.[schema.source ?? ""] ?? schema.suggestions ?? [];
   function change(value: string) {
@@ -25,8 +42,11 @@ function SuggestionsControl({
     option => option.toLowerCase().includes(query.toLowerCase()),
   );
 
+  const showAbove = position ? windowHeight - position.y - position.height < 208 && position.y > windowHeight - position.y - position.height : false;
+
   return (
     <FieldShell label={label} required={required} description={schema.description} errors={errors}>
+      <View ref={anchor} collapsable={false}>
       <Input
         className="font-sans shadow-none"
         value={data ?? ""}
@@ -42,7 +62,10 @@ function SuggestionsControl({
           change(value);
         }}
       />
-      {enabled && matches.length > 0 && (
+      </View>
+      {enabled && matches.length > 0 && position && (
+        <Portal hostName="coreplyPortal">
+        <View pointerEvents="box-none" style={{ position: Platform.OS === "web" ? "fixed" as any : "absolute", left: position.x, ...(showAbove ? { bottom: windowHeight - position.y } : { top: position.y + position.height }), width: position.width, maxHeight: Math.max(0, Math.min(208, showAbove ? position.y : windowHeight - position.y - position.height)), zIndex: 50 }}>
         <FlatList
           className="max-h-52 rounded-md border border-border bg-popover shadow-md shadow-black/5"
           keyboardShouldPersistTaps="handled"
@@ -63,6 +86,8 @@ function SuggestionsControl({
             </Pressable>
           )}
         />
+        </View>
+        </Portal>
       )}
     </FieldShell>
   );
