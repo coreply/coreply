@@ -16,6 +16,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object for AI SDK providerOptions. Gateway supports multiple namespaces (e.g. {"gateway": {...}, "openai": {...}})'));
 
 const config = {
+  modelsDevId: "vercel",
   name: "Vercel AI Gateway",
   description: /* i18n */ "Use Coreply with a Vercel AI Gateway API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with a Vercel AI Gateway API key. Use the new Vercel AI Gateway provider instead.",

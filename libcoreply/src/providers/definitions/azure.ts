@@ -17,11 +17,10 @@ const settingsSchema = createAISettingsSchema(z.object({
   apiKey: z.string().optional().describe("Azure OpenAI API key").meta({ feature: "password" }),
   baseURL: z.url({ protocol: /^https?$/ }).optional().describe("Full Azure OpenAI base URL (optional)").meta({ isAdvancedSettings: true }),
   apiVersion: z.string().optional().describe("Azure OpenAI API version to use for requests").meta({ isAdvancedSettings: true }),
-}), createProviderOptionsSchema()).extend({
-  model: z.string().describe(/* i18n */ "Model ID to use for text generation"),
-});
+}), createProviderOptionsSchema());
 
 const config = {
+  modelsDevId: "azure",
   name: "Azure",
   description: /* i18n */ "Use Coreply with an Azure API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with an Azure API key. Use the new Azure provider instead.",
@@ -29,7 +28,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"azure": {"reasoningEffort": "none"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createAzure(settings.provider)(settings.model);

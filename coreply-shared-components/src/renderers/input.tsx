@@ -24,7 +24,7 @@ function hasTextContent(value: string | undefined): value is string {
   return typeof value === "string" && value.length > 0;
 }
 
-function FieldShell({
+export function FieldShell({
   label,
   required,
   description,

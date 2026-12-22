@@ -15,6 +15,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object passed directly to AI SDK providerOptions. Include the provider namespace in the object key, for example {"minimax": {...}}'));
 
 const config = {
+  modelsDevId: "minimax",
   name: "MiniMax",
   description: /* i18n */ "Use Coreply with a MiniMax API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with a MiniMax API key. Use the new MiniMax provider instead.",
@@ -22,7 +23,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"minimax": {"thinking": {"type": "disabled"}}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createMiniMax(settings.provider)(settings.model);

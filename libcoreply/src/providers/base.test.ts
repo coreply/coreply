@@ -6,8 +6,8 @@ const { generateTextMock } = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock(import("ai"), async (importOriginal) => ({
-  ...await importOriginal(),
+vi.mock("ai", async (importOriginal) => ({
+  ...await importOriginal<typeof import("ai")>(),
   generateText: generateTextMock,
 }));
 

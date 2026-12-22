@@ -32,10 +32,16 @@ describe("provider settings contract", () => {
     expect(stateless.settingsSchema.safeParse(config).success).toBe(true);
     expect(stateful.settingsSchema.safeParse({
       ...config,
-      generateText: stateful.settingsDefaults.generateText,
+      ...stateful.settingsDefaults,
+      provider: config.provider,
     }).success).toBe(true);
 
     const schema = z.toJSONSchema(stateless.settingsSchema);
+    expect(stateless.modelsDevId).toBeTruthy();
+    expect(stateful.modelsDevId).toBe(stateless.modelsDevId);
+    expect(stateless.settingsDefaults).not.toHaveProperty("providerOptions", expect.any(String));
+    expect(schema.properties?.model).toMatchObject({ control: "suggestions" });
+    expect(schema.properties?.reasoning).toMatchObject({ control: "reasoning" });
     const statefulSchema = z.toJSONSchema(stateful.settingsSchema);
     expect(schema.properties?.provider).toEqual(statefulSchema.properties?.provider);
     expect(schema.properties?.providerOptions).toEqual(statefulSchema.properties?.providerOptions);
@@ -56,14 +62,6 @@ describe("provider settings contract", () => {
   });
 
   it("preserves service-specific defaults and UI controls", () => {
-    expect(providerDefinitions.mistral.settingsDefaults.providerOptions)
-      .toBe('{"mistral": {"reasoningEffort": "low"}}');
-    expect(providerDefinitions.mistralStateful.settingsDefaults.providerOptions)
-      .toBe('{"mistral": {"reasoningEffort": "low"}}');
-    expect(providerDefinitions.googleVertex.settingsDefaults.providerOptions)
-      .toBe('{"googleVertex": {"thinkingConfig": {"thinkingLevel": "minimal"}}}');
-    expect(providerDefinitions.googleVertexStateful.settingsDefaults.providerOptions)
-      .toBe('{"vertex": {"thinkingConfig": {"thinkingLevel": "minimal"}}}');
     expect(z.toJSONSchema(providerDefinitions.openrouter.settingsSchema).properties?.provider)
       .toMatchObject({
         properties: {
