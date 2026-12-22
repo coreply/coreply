@@ -5,6 +5,7 @@ const reasoningLevel = z.enum([
 ]);
 
 const catalogModel = z.object({
+  release_date: z.string().optional(),
   reasoning: z.boolean().optional(),
   reasoning_options: z.array(z.object({
     type: z.string(),
@@ -20,6 +21,14 @@ export async function fetchProviderModels(id: string, signal: AbortSignal): Prom
   if (!response.ok) throw new Error(`models.dev returned ${response.status}`);
   const catalog = await response.json();
   return z.record(z.string(), catalogModel).parse(catalog[id]?.models);
+}
+
+export function sortModelsByReleaseDate(models: ModelCatalog): string[] {
+  const date = (id: string) => {
+    const value = models[id]?.release_date;
+    return value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) ? value : "";
+  };
+  return Object.keys(models).sort((a, b) => date(b).localeCompare(date(a)) || a.localeCompare(b));
 }
 
 export function reasoningOptions(model?: ModelCatalog[string]) {

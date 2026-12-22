@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { SchemaForm } from "../ui/form";
-import { fetchProviderModels, providerDefinitions, type ModelCatalog } from "libcoreply";
+import { fetchProviderModels, providerDefinitions, sortModelsByReleaseDate, type ModelCatalog } from "libcoreply";
 
 interface ProviderSettingsFormProps {
   providerId: string;
@@ -36,7 +36,7 @@ export function ProviderSettingsForm({
 
   const config = useMemo(() => {
     const models = catalog?.id === providerId ? catalog.models : {};
-    const ids = Object.keys(models).sort();
+    const ids = sortModelsByReleaseDate(models);
     const suggestions = providerId === "fim"
       ? ids.filter(id => id.startsWith("codestral"))
       : ids;
