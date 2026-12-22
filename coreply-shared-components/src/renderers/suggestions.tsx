@@ -28,6 +28,7 @@ function SuggestionsControl({
   return (
     <FieldShell label={label} required={required} description={schema.description} errors={errors}>
       <Input
+        className="font-sans shadow-none"
         value={data ?? ""}
         editable={enabled}
         aria-invalid={Boolean(errors)}
