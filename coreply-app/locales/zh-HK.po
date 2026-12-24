@@ -464,8 +464,8 @@ msgid "Incomplete"
 msgstr "未完成"
 
 #: src/components/provider-section.tsx:122
-msgid "No third-party providers configured yet. Add one below to use your own API key."
-msgstr ""
+msgid "Add a third-party provider to use your own API key."
+msgstr "新增第三方供應商，即可使用自己的 API 金鑰。"
 
 #: src/components/provider-section.tsx:64
 msgid "Options for {name}"

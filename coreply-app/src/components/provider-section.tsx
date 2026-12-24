@@ -76,6 +76,18 @@ export function ProviderSection({ children }: { children: ReactNode }) {
     .map((row) => row.id);
   const configured = rows.filter((row) => row.status !== "unconfigured");
 
+  const addProvider = (
+    <ProviderSelector
+      triggerLabel={t`Add provider`}
+      triggerIcon={<Icon as={Plus} className="size-4" aria-hidden />}
+      selectedProviderKey={null}
+      providerIds={available}
+      onProviderChange={(option) => {
+        if (option) editProvider(option.value);
+      }}
+    />
+  );
+
   function menuButton(id: ProviderId) {
     return (
       <DropdownMenu className={id === cloudId ? "self-center" : "absolute right-0"}>
@@ -126,16 +138,6 @@ export function ProviderSection({ children }: { children: ReactNode }) {
       <Text className="text-lg font-semibold">
         <Trans>Third Party Providers</Trans>
       </Text>
-      {configured.length === 0 && (
-        <View className="w-full items-center justify-center border border-border bg-form p-6">
-          <Text className="text-center font-sans text-sm text-muted-foreground">
-            <Trans>
-              No third-party providers configured yet. Add one below to use your
-              own API key.
-            </Trans>
-          </Text>
-        </View>
-      )}
       {configured.map(({ id, status }) => {
         const provider = providerDefinitions[id];
         const hasMenu = status === "configured" && id !== providerId;
@@ -177,15 +179,16 @@ export function ProviderSection({ children }: { children: ReactNode }) {
           {t`The default provider ${providerDefinitions[providerId].name} needs setup. Add it again or choose another default.`}
         </Text>
       )}
-      <ProviderSelector
-        triggerLabel={t`Add provider`}
-        triggerIcon={<Icon as={Plus} className="size-4" aria-hidden />}
-        selectedProviderKey={null}
-        providerIds={available}
-        onProviderChange={(option) => {
-          if (option) editProvider(option.value);
-        }}
-      />
+      {configured.length === 0 ? (
+        <View className="w-full items-center gap-2 border border-border bg-form p-6">
+          <Text className="text-center font-sans text-sm text-muted-foreground">
+            <Trans>Add a third-party provider to use your own API key.</Trans>
+          </Text>
+          {addProvider}
+        </View>
+      ) : (
+        addProvider
+      )}
       <AlertDialog
         open={deleting !== undefined}
         onOpenChange={(open) => {
