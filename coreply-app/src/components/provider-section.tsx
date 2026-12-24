@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Pressable, View } from "react-native";
 import { router } from "expo-router";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { EllipsisVertical } from "lucide-react-native";
+import { EllipsisVertical, Plus } from "lucide-react-native";
 import { providerDefinitions } from "libcoreply";
 import { ProviderSelector } from "@/components/groups";
 import {
@@ -11,6 +11,13 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
@@ -29,8 +36,7 @@ function editProvider(id: string) {
 export function ProviderSection({ children }: { children: ReactNode }) {
   const { t, i18n } = useLingui();
   const { data, setDefault, setConfig } = useProviderSettings();
-  const [menu, setMenu] = useState<ProviderId>();
-  const [deleting, setDeleting] = useState(false);
+  const [deleting, setDeleting] = useState<ProviderId>();
   if (!data) return null;
 
   const { configs, providerId } = data;
@@ -43,22 +49,50 @@ export function ProviderSection({ children }: { children: ReactNode }) {
   const available = rows
     .filter((row) => row.status === "unconfigured")
     .map((row) => row.id);
+  const configured = rows.filter((row) => row.status !== "unconfigured");
 
   function menuButton(id: ProviderId) {
     const name = providerDefinitions[id].name;
     return (
-      <Button
-        variant="ghost"
-        size="icon"
-        className="self-center"
-        accessibilityLabel={t`Options for ${name}`}
-        onPress={() => {
-          setDeleting(false);
-          setMenu(id);
-        }}
-      >
-        <Icon as={EllipsisVertical} className="size-5 text-muted-foreground" />
-      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="self-center"
+            accessibilityLabel={t`Options for ${name}`}
+          >
+            <Icon
+              as={EllipsisVertical}
+              className="size-5 text-muted-foreground"
+            />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent portalHost="coreplyPortal" align="end">
+          <DropdownMenuItem
+            onPress={async () => {
+              await setDefault(id);
+            }}
+          >
+            <Text>
+              <Trans>Set as default provider</Trans>
+            </Text>
+          </DropdownMenuItem>
+          {id !== cloudId && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                variant="destructive"
+                onPress={() => setDeleting(id)}
+              >
+                <Text>
+                  <Trans>Delete configuration</Trans>
+                </Text>
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
     );
   }
 
@@ -80,8 +114,15 @@ export function ProviderSection({ children }: { children: ReactNode }) {
       <Text className="text-lg font-semibold">
         <Trans>Third Party Providers</Trans>
       </Text>
-      {rows.map(({ id, status }) => {
-        if (status === "unconfigured") return null;
+      {configured.length === 0 && (
+        <Text className="text-sm text-muted-foreground">
+          <Trans>
+            No third-party providers configured yet. Add one below to use your
+            own API key.
+          </Trans>
+        </Text>
+      )}
+      {configured.map(({ id, status }) => {
         const provider = providerDefinitions[id];
         return (
           <View
@@ -123,60 +164,38 @@ export function ProviderSection({ children }: { children: ReactNode }) {
       )}
       <ProviderSelector
         triggerLabel={t`Add provider`}
+        triggerIcon={<Icon as={Plus} className="size-4" aria-hidden />}
         selectedProviderKey={null}
         providerIds={available}
         onProviderChange={(option) => {
           if (option) editProvider(option.value);
         }}
       />
-      {menu && (
-        <AlertDialog
-          open
-          onOpenChange={(open) => {
-            if (!open) setMenu(undefined);
-          }}
-        >
-          <AlertDialogContent portalHost="coreplyPortal">
-            <AlertDialogTitle>
-              {providerDefinitions[menu].name}
-            </AlertDialogTitle>
-            {deleting ? (
-              <DeleteConfiguration
-                onDelete={async () => {
-                  await setConfig(menu, null);
-                  setMenu(undefined);
-                }}
-              />
-            ) : (
-              <>
-                <Button
-                  variant="outline"
-                  onPress={async () => {
-                    await setDefault(menu);
-                    setMenu(undefined);
-                  }}
-                >
-                  <Text>
-                    <Trans>Set as default provider</Trans>
-                  </Text>
-                </Button>
-                {menu !== cloudId && (
-                  <Button variant="outline" onPress={() => setDeleting(true)}>
-                    <Text className="text-destructive">
-                      <Trans>Delete configuration</Trans>
-                    </Text>
-                  </Button>
-                )}
-              </>
-            )}
-            <Button variant="ghost" onPress={() => setMenu(undefined)}>
-              <Text>
-                <Trans>Cancel</Trans>
-              </Text>
-            </Button>
-          </AlertDialogContent>
-        </AlertDialog>
-      )}
+      <AlertDialog
+        open={deleting !== undefined}
+        onOpenChange={(open) => {
+          if (!open) setDeleting(undefined);
+        }}
+      >
+        <AlertDialogContent portalHost="coreplyPortal">
+          <AlertDialogTitle>
+            {deleting ? providerDefinitions[deleting].name : ""}
+          </AlertDialogTitle>
+          {deleting && (
+            <DeleteConfiguration
+              onDelete={async () => {
+                await setConfig(deleting, null);
+                setDeleting(undefined);
+              }}
+            />
+          )}
+          <Button variant="ghost" onPress={() => setDeleting(undefined)}>
+            <Text>
+              <Trans>Cancel</Trans>
+            </Text>
+          </Button>
+        </AlertDialogContent>
+      </AlertDialog>
     </View>
   );
 }

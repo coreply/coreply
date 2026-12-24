@@ -20,11 +20,12 @@ interface AdvancedSelectProps {
   disabled?: boolean;
   invalid?: boolean;
   triggerLabel?: string;
+  triggerIcon?: React.ReactNode;
 }
 
 export function AdvancedSelect({
   title, placeholder, options, value, onValueChange, allowDefault,
-  defaultTitle, defaultSubtitle, disabled, invalid, triggerLabel,
+  defaultTitle, defaultSubtitle, disabled, invalid, triggerLabel, triggerIcon,
 }: AdvancedSelectProps) {
   const [open, setOpen] = useState(false);
   const selected = options.find((option) => option.value === value);
@@ -38,6 +39,7 @@ export function AdvancedSelect({
     <View>
       {triggerLabel ? (
         <Button variant="ghost" disabled={disabled} onPress={() => setOpen(true)}>
+          {triggerIcon}
           <Text>{triggerLabel}</Text>
         </Button>
       ) : (

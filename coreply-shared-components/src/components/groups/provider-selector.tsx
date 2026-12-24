@@ -10,9 +10,10 @@ interface ProviderSelectorProps {
   allowGlobalDefault?: boolean;
   providerIds?: string[];
   triggerLabel?: string;
+  triggerIcon?: React.ReactNode;
 }
 
-export function ProviderSelector({ selectedProviderKey, onProviderChange, allowGlobalDefault, providerIds, triggerLabel }: ProviderSelectorProps) {
+export function ProviderSelector({ selectedProviderKey, onProviderChange, allowGlobalDefault, providerIds, triggerLabel, triggerIcon }: ProviderSelectorProps) {
   const { t, i18n } = useLingui();
   const options = Object.entries(providerDefinitions)
     .filter(([id]) => !providerIds || providerIds.includes(id))
@@ -28,6 +29,7 @@ export function ProviderSelector({ selectedProviderKey, onProviderChange, allowG
       placeholder={t`Select a provider`}
       options={options}
       triggerLabel={triggerLabel}
+      triggerIcon={triggerIcon}
       disabled={options.length === 0 && !allowGlobalDefault}
       value={selectedProviderKey === null ? undefined : selectedProviderKey}
       allowDefault={allowGlobalDefault}
