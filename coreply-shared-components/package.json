@@ -18,6 +18,7 @@
     "@rn-primitives/accordion": "^1.4.0",
     "@rn-primitives/alert-dialog": "^1.5.2",
     "@rn-primitives/checkbox": "^1.4.0",
+    "@rn-primitives/dropdown-menu": "^1.5.2",
     "@rn-primitives/progress": "^1.5.2",
     "@rn-primitives/radio-group": "^1.5.2",
     "@rn-primitives/select": "^1.4.0",

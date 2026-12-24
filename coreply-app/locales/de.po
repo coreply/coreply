@@ -435,3 +435,59 @@ msgstr "Ja"
 #: src/components/get-more-usage-button.tsx:40
 msgid "You already have a subscription"
 msgstr "Du hast bereits ein Abonnement"
+
+#: src/components/provider-section.tsx:169
+msgid "Add provider"
+msgstr "Anbieter hinzufügen"
+
+#: src/components/provider-section.tsx:223
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/components/provider-section.tsx:108
+#: src/components/provider-section.tsx:150
+msgid "Default"
+msgstr "Standard"
+
+#: src/components/provider-section.tsx:155
+msgid "Default · Incomplete"
+msgstr "Standard · Unvollständig"
+
+#: src/app/provider.tsx:74
+#: src/components/provider-section.tsx:90
+#: src/components/provider-section.tsx:228
+msgid "Delete configuration"
+msgstr "Konfiguration löschen"
+
+#: src/components/provider-section.tsx:155
+msgid "Incomplete"
+msgstr "Unvollständig"
+
+#: src/components/provider-section.tsx:122
+msgid "Add a third-party provider to use your own API key."
+msgstr "Füge einen Drittanbieter hinzu, um deinen eigenen API-Schlüssel zu verwenden."
+
+#: src/components/provider-section.tsx:64
+msgid "Options for {name}"
+msgstr "Optionen für {name}"
+
+#: src/components/provider-section.tsx:79
+msgid "Set as default provider"
+msgstr "Als Standardanbieter festlegen"
+
+#. placeholder {0}: providerDefinitions[providerId].name
+#: src/components/provider-section.tsx:165
+msgid "The default provider {0} needs setup. Add it again or choose another default."
+msgstr "Der Standardanbieter {0} muss eingerichtet werden. Füge ihn erneut hinzu oder wähle einen anderen Standardanbieter."
+
+#: src/components/provider-section.tsx:116
+msgid "Third Party Providers"
+msgstr "Drittanbieter"
+
+#: src/app/profile.tsx:196
+msgid "This provider needs setup. Configure it in Settings or choose another provider."
+msgstr "Richte diesen Anbieter in den Einstellungen ein oder wähle einen anderen."
+
+#: src/components/provider-section.tsx:215
+msgid "This removes the saved credentials. Profiles using this provider will follow the global default."
+msgstr "Die gespeicherten Zugangsdaten werden gelöscht. Betroffene Profile verwenden dann den globalen Standardanbieter."

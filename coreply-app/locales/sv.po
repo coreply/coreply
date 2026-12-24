@@ -435,3 +435,59 @@ msgstr "Ja"
 #: src/components/get-more-usage-button.tsx:40
 msgid "You already have a subscription"
 msgstr "Du har redan en prenumeration"
+
+#: src/components/provider-section.tsx:169
+msgid "Add provider"
+msgstr "Lägg till leverantör"
+
+#: src/components/provider-section.tsx:223
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/components/provider-section.tsx:108
+#: src/components/provider-section.tsx:150
+msgid "Default"
+msgstr "Standard"
+
+#: src/components/provider-section.tsx:155
+msgid "Default · Incomplete"
+msgstr "Standard · Ofullständig"
+
+#: src/app/provider.tsx:74
+#: src/components/provider-section.tsx:90
+#: src/components/provider-section.tsx:228
+msgid "Delete configuration"
+msgstr "Ta bort konfiguration"
+
+#: src/components/provider-section.tsx:155
+msgid "Incomplete"
+msgstr "Ofullständig"
+
+#: src/components/provider-section.tsx:122
+msgid "Add a third-party provider to use your own API key."
+msgstr "Lägg till en tredjepartsleverantör för att använda din egen API-nyckel."
+
+#: src/components/provider-section.tsx:64
+msgid "Options for {name}"
+msgstr "Alternativ för {name}"
+
+#: src/components/provider-section.tsx:79
+msgid "Set as default provider"
+msgstr "Ange som standardleverantör"
+
+#. placeholder {0}: providerDefinitions[providerId].name
+#: src/components/provider-section.tsx:165
+msgid "The default provider {0} needs setup. Add it again or choose another default."
+msgstr "Standardleverantören {0} behöver konfigureras. Lägg till den igen eller välj en annan standardleverantör."
+
+#: src/components/provider-section.tsx:116
+msgid "Third Party Providers"
+msgstr "Tredjepartsleverantörer"
+
+#: src/app/profile.tsx:196
+msgid "This provider needs setup. Configure it in Settings or choose another provider."
+msgstr "Konfigurera leverantören i inställningarna eller välj en annan."
+
+#: src/components/provider-section.tsx:215
+msgid "This removes the saved credentials. Profiles using this provider will follow the global default."
+msgstr "Sparade inloggningsuppgifter tas bort. Profiler som använder leverantören följer sedan det globala standardvalet."

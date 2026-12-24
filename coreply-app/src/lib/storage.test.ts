@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CoreplyStorageManager, STORAGE_KEYS } from "./storage";
-import { builtInProfiles, resolveAndroidProfile } from "libcoreply";
+import { providerStatus } from "./provider-status";
+import { builtInProfiles, providerDefinitions, resolveAndroidProfile } from "libcoreply";
 
 function createStore(platform: "android" | "web") {
   const values = new Map<string, string>();
@@ -172,5 +173,67 @@ describe("CoreplyStorageManager profiles", () => {
     expect((await manager.loadSuggestionFetchLogs()).map((log) => log.currentTyping)).toEqual(Array.from({ length: 10 }, (_, index) => String(index + 2)));
     await manager.clearSuggestionFetchLogs();
     expect(await manager.loadSuggestionFetchLogs()).toEqual([]);
+  });
+});
+
+describe("provider management", () => {
+  const id = "openaiStateful";
+  const defaults = providerDefinitions[id].settingsDefaults;
+  const valid = { ...defaults, model: "example", provider: { apiKey: "test" } };
+
+  it("loads untouched providers without creating settings or selecting them", async () => {
+    const { manager, values } = createStore("android");
+    expect((await manager.loadProviderSettings()).configs[id]).toBeNull();
+    expect((await manager.loadSettings()).providerConfigs[id]).toEqual(defaults);
+    expect(values.size).toBe(0);
+  });
+
+  it("hides defaults persisted by the legacy picker", async () => {
+    const { manager } = createStore("web");
+    await manager.saveProviderConfig(id, defaults);
+    expect(providerStatus(id, await manager.loadProviderConfig(id))).toBe("unconfigured");
+  });
+
+  it("keeps edits separate from default selection and persists cleared credentials", async () => {
+    const { manager } = createStore("web");
+    const draft = { ...defaults, model: "example" };
+    await manager.saveProviderConfig(id, draft);
+    expect(await manager.loadProviderConfig(id)).toEqual(draft);
+    expect(providerStatus(id, draft)).toBe("incomplete");
+    await manager.saveProviderConfig(id, valid);
+    expect(providerStatus(id, await manager.loadProviderConfig(id))).toBe("configured");
+    expect(await manager.loadProviderId()).toBe("coreplyCloudStateful");
+    await manager.saveProviderId(id);
+    const cleared = { ...valid, provider: { apiKey: " " } };
+    await manager.saveProviderConfig(id, cleared);
+    expect(await manager.loadProviderConfig(id)).toEqual(cleared);
+    expect(providerStatus(id, cleared)).toBe("incomplete");
+    expect(await manager.loadProviderId()).toBe(id);
+  });
+
+  it("guards the default and restores only affected profiles to inheritance", async () => {
+    const { manager } = createStore("web");
+    const [first, second] = await manager.loadProfiles();
+    await manager.saveProviderConfig(id, valid);
+    await manager.saveProviderId(id);
+    await manager.saveProfile({ ...first, providerId: id });
+    await manager.saveProfile({ ...second, providerId: "googleStateful" });
+    await expect(manager.deleteProviderConfig(id)).rejects.toThrow("default provider");
+    expect(await manager.loadProviderConfig(id)).toEqual(valid);
+    expect((await manager.loadProfiles())[0].providerId).toBe(id);
+    await manager.saveProviderId("coreplyCloudStateful");
+    await manager.deleteProviderConfig(id);
+    const profiles = await manager.loadProfiles();
+    expect(profiles[0]).toEqual(first);
+    expect(profiles[1]).toEqual({ ...second, providerId: "googleStateful" });
+    expect(await manager.loadProviderConfig(id)).toBeNull();
+  });
+
+  it("deletes a draft after pending saves and keeps other providers intact", async () => {
+    const { manager } = createStore("android");
+    await manager.saveProviderConfig("groqStateful", valid);
+    await Promise.all([manager.saveProviderConfig(id, valid), manager.deleteProviderConfig(id)]);
+    expect(await manager.loadProviderConfig(id)).toBeNull();
+    expect(await manager.loadProviderConfig("groqStateful")).toEqual(valid);
   });
 });

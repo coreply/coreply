@@ -79,30 +79,39 @@ export class CoreplyStorageManager {
     return providerId as keyof typeof providerDefinitions;
   }
 
+  async loadProviderSettings() {
+    await this.writes;
+    const [providerId, entries] = await Promise.all([
+      this.loadProviderId(),
+      Promise.all(Object.keys(providerDefinitions).map(
+        async (id) => [id, await this.loadProviderConfig(id)] as const,
+      )),
+    ]);
+    return { providerId, configs: Object.fromEntries(entries) };
+  }
+
+  async loadGlobalSettings() {
+    const saved = await this.readJson(STORAGE_KEYS.globalSettings);
+    return saved === undefined
+      ? createDefaultGlobalSettings()
+      : globalSettingsSchema.parse(saved);
+  }
+
   async loadSettings() {
-    const providerId = await this.loadProviderId();
-    const [globalSettings, selectedApps, profiles, configs] = await Promise.all(
-      [
-        this.readJson(STORAGE_KEYS.globalSettings),
+    const [{ providerId, configs }, globalSettings, selectedApps, profiles] =
+      await Promise.all([
+        this.loadProviderSettings(),
+        this.loadGlobalSettings(),
         this.loadSelectedApps(),
         this.loadProfiles(),
-        Promise.all(
-          Object.keys(providerDefinitions).map(
-            async (id) => [id, await this.loadProviderConfig(id)] as const,
-          ),
-        ),
-      ],
+      ]);
+    // Runtime consumers expect objects even for providers without a saved draft.
+    const providerConfigs = Object.fromEntries(
+      Object.entries(providerDefinitions).map(([id, definition]) => [
+        id, configs[id] ?? JSON.parse(JSON.stringify(definition.settingsDefaults)),
+      ]),
     );
-    return {
-      providerId,
-      providerConfigs: Object.fromEntries(configs),
-      globalSettings:
-        globalSettings === undefined
-          ? createDefaultGlobalSettings()
-          : globalSettingsSchema.parse(globalSettings),
-      selectedApps,
-      profiles,
-    };
+    return { providerId, providerConfigs, globalSettings, selectedApps, profiles };
   }
 
   async loadSelectedApps() {
@@ -140,36 +149,29 @@ export class CoreplyStorageManager {
       providerDefinitions[id as keyof typeof providerDefinitions];
     if (!provider) throw new Error(`Unknown provider: ${id}`);
     const value = await this.readJson(providerConfigKey(id));
-    return value === undefined
-      ? z
-          .record(z.string(), z.unknown())
-          .parse(JSON.parse(JSON.stringify(provider.settingsDefaults)))
-      : z.record(z.string(), z.unknown()).parse(value);
+    return value === undefined ? null : z.record(z.string(), z.unknown()).parse(value);
   }
 
-  ensureProviderConfig(id: string) {
+  deleteProviderConfig(id: string) {
     return this.mutate(async () => {
-      const provider =
-        providerDefinitions[id as keyof typeof providerDefinitions];
-      if (!provider) throw new Error(`Unknown provider: ${id}`);
-      const key = providerConfigKey(id);
-      if ((await this.persistence.getItem(key)) === null) {
-        await this.persistence.setItem(
-          key,
-          JSON.stringify(provider.settingsDefaults),
-        );
+      if (id === await this.loadProviderId()) {
+        throw new Error("Cannot delete the default provider");
       }
+      const profiles = await this.readProfiles();
+      if (profiles?.some(profile => profile.providerId === id)) {
+        await this.writeProfiles(profiles.map(profile =>
+          profile.providerId === id ? { ...profile, providerId: null } : profile,
+        ));
+      }
+      await this.persistence.removeItem(providerConfigKey(id));
     });
   }
 
   saveProviderConfig(id: string, config: Record<string, unknown>) {
-    const provider =
-      providerDefinitions[id as keyof typeof providerDefinitions];
-    if (!provider) throw new Error(`Unknown provider: ${id}`);
-    const parsed = provider.settingsSchema.parse(config);
-    return this.mutate(() =>
-      this.persistence.setItem(providerConfigKey(id), JSON.stringify(parsed)),
-    );
+    if (!Object.hasOwn(providerDefinitions, id)) throw new Error(`Unknown provider: ${id}`);
+    // Persist drafts, including cleared fields. Validate before use, not on save.
+    const json = JSON.stringify(z.record(z.string(), z.unknown()).parse(config));
+    return this.mutate(() => this.persistence.setItem(providerConfigKey(id), json));
   }
 
   saveGlobalSettings(settings: GlobalSettings) {

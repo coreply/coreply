@@ -435,3 +435,59 @@ msgstr "Yes"
 #: src/components/get-more-usage-button.tsx:40
 msgid "You already have a subscription"
 msgstr "You already have a subscription"
+
+#: src/components/provider-section.tsx:169
+msgid "Add provider"
+msgstr "Add provider"
+
+#: src/components/provider-section.tsx:223
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/components/provider-section.tsx:108
+#: src/components/provider-section.tsx:150
+msgid "Default"
+msgstr "Default"
+
+#: src/components/provider-section.tsx:155
+msgid "Default · Incomplete"
+msgstr "Default · Incomplete"
+
+#: src/app/provider.tsx:74
+#: src/components/provider-section.tsx:90
+#: src/components/provider-section.tsx:228
+msgid "Delete configuration"
+msgstr "Delete configuration"
+
+#: src/components/provider-section.tsx:155
+msgid "Incomplete"
+msgstr "Incomplete"
+
+#: src/components/provider-section.tsx:122
+msgid "Add a third-party provider to use your own API key."
+msgstr "Add a third-party provider to use your own API key."
+
+#: src/components/provider-section.tsx:64
+msgid "Options for {name}"
+msgstr "Options for {name}"
+
+#: src/components/provider-section.tsx:79
+msgid "Set as default provider"
+msgstr "Set as default provider"
+
+#. placeholder {0}: providerDefinitions[providerId].name
+#: src/components/provider-section.tsx:165
+msgid "The default provider {0} needs setup. Add it again or choose another default."
+msgstr "The default provider {0} needs setup. Add it again or choose another default."
+
+#: src/components/provider-section.tsx:116
+msgid "Third Party Providers"
+msgstr "Third Party Providers"
+
+#: src/app/profile.tsx:196
+msgid "This provider needs setup. Configure it in Settings or choose another provider."
+msgstr "This provider needs setup. Configure it in Settings or choose another provider."
+
+#: src/components/provider-section.tsx:215
+msgid "This removes the saved credentials. Profiles using this provider will follow the global default."
+msgstr "This removes the saved credentials. Profiles using this provider will follow the global default."
