@@ -19,11 +19,12 @@ interface AdvancedSelectProps {
   defaultSubtitle?: string;
   disabled?: boolean;
   invalid?: boolean;
+  triggerLabel?: string;
 }
 
 export function AdvancedSelect({
   title, placeholder, options, value, onValueChange, allowDefault,
-  defaultTitle, defaultSubtitle, disabled, invalid,
+  defaultTitle, defaultSubtitle, disabled, invalid, triggerLabel,
 }: AdvancedSelectProps) {
   const [open, setOpen] = useState(false);
   const selected = options.find((option) => option.value === value);
@@ -35,10 +36,16 @@ export function AdvancedSelect({
 
   return (
     <View>
-      <Button variant="outline" className={cn("w-full justify-between", invalid && "border-destructive")} disabled={disabled} onPress={() => setOpen(true)}>
-        <Text className="flex-1 text-left" numberOfLines={1}>{selected ? selected.title : value === undefined && allowDefault ? defaultTitle : placeholder}</Text>
-        <Icon as={ChevronDown} className="size-4 text-muted-foreground" />
-      </Button>
+      {triggerLabel ? (
+        <Button variant="ghost" disabled={disabled} onPress={() => setOpen(true)}>
+          <Text>{triggerLabel}</Text>
+        </Button>
+      ) : (
+        <Button variant="outline" className={cn("w-full justify-between", invalid && "border-destructive")} disabled={disabled} onPress={() => setOpen(true)}>
+          <Text className="flex-1 text-left" numberOfLines={1}>{selected ? selected.title : value === undefined && allowDefault ? defaultTitle : placeholder}</Text>
+          <Icon as={ChevronDown} className="size-4 text-muted-foreground" />
+        </Button>
+      )}
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent portalHost="coreplyPortal" className="w-full max-w-lg max-h-[80%] px-0">
           <AlertDialogTitle className="px-6">{title}</AlertDialogTitle>

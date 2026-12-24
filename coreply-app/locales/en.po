@@ -435,3 +435,56 @@ msgstr "Yes"
 #: src/components/get-more-usage-button.tsx:40
 msgid "You already have a subscription"
 msgstr "You already have a subscription"
+
+#: src/components/provider-section.tsx:125
+msgid "Add provider"
+msgstr "Add provider"
+
+#: src/app/provider.tsx:94
+#: src/components/provider-section.tsx:174
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/components/provider-section.tsx:73
+#: src/components/provider-section.tsx:106
+msgid "Default"
+msgstr "Default"
+
+#: src/components/provider-section.tsx:111
+msgid "Default · Incomplete"
+msgstr "Default · Incomplete"
+
+#: src/app/provider.tsx:75
+#: src/components/provider-section.tsx:166
+#: src/components/provider-section.tsx:195
+msgid "Delete configuration"
+msgstr "Delete configuration"
+
+#: src/components/provider-section.tsx:111
+msgid "Incomplete"
+msgstr "Incomplete"
+
+#: src/components/provider-section.tsx:54
+msgid "Options for {name}"
+msgstr "Options for {name}"
+
+#: src/components/provider-section.tsx:160
+msgid "Set as default provider"
+msgstr "Set as default provider"
+
+#. placeholder {0}: providerDefinitions[providerId].name
+#: src/components/provider-section.tsx:121
+msgid "The default provider {0} needs setup. Add it again or choose another default."
+msgstr "The default provider {0} needs setup. Add it again or choose another default."
+
+#: src/components/provider-section.tsx:81
+msgid "Third Party Providers"
+msgstr "Third Party Providers"
+
+#: src/app/profile.tsx:196
+msgid "This provider needs setup. Configure it in Settings or choose another provider."
+msgstr "This provider needs setup. Configure it in Settings or choose another provider."
+
+#: src/components/provider-section.tsx:188
+msgid "This removes the saved credentials. Profiles using this provider will follow the global default."
+msgstr "This removes the saved credentials. Profiles using this provider will follow the global default."

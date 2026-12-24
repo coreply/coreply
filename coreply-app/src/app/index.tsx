@@ -6,20 +6,13 @@ import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SplashScreen from "expo-splash-screen";
 
-import {
-  ProviderSelector,
-  ProviderSettingsForm,
-  GlobalSettingsForm,
-} from "@/components/groups";
-import {
-  DEFAULT_GLOBAL_SETTINGS,
-  globalSettingsSchema,
-  providerDefinitions,
-} from "libcoreply";
+import { ProviderSection } from "@/components/provider-section";
+import { useProviderSettings } from "@/components/use-provider-settings";
+import { GlobalSettingsForm } from "@/components/groups";
+import { DEFAULT_GLOBAL_SETTINGS, globalSettingsSchema } from "libcoreply";
 import { ToggleButton } from "@/components/groups/toggle-button";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import type { Option } from "@/components/ui/select";
 import { View } from "react-native";
 import { Text, TextClassContext } from "@/components/ui/text";
 import { ChevronRight } from "lucide-react-native";
@@ -57,7 +50,6 @@ import { CloudSessionError } from "@/components/cloud-session-error";
 import { GetMoreUsageButton } from "@/components/get-more-usage-button";
 import { isBrowserExtension, openOnboardingTab } from "@/utils/extension";
 import { createAsyncStorage } from "@/constants/storage";
-import { syncStoredSettings } from "@/utils/sync-stored-settings";
 
 const onboardingStorage = createAsyncStorage("coreply.onboarding");
 
@@ -67,36 +59,18 @@ const billingClient = createBillingClient(
 );
 
 function usePersistedSettings() {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [providerId, setProviderId] = useState<string>("coreplyCloudStateful");
-  const [initialProviderConfig, setInitialProviderConfig] = useState<
-    Record<string, any>
-  >({});
+  const [globalsLoaded, setGlobalsLoaded] = useState(false);
+  const { data } = useProviderSettings();
+  const isLoaded = globalsLoaded && !!data;
   const [initialGlobalSettings, setInitialGlobalSettings] =
     useState<GlobalSettings>(DEFAULT_GLOBAL_SETTINGS);
 
   useEffect(() => {
-    storageManager.loadSettings().then((settings) => {
-      setProviderId(settings.providerId);
-      setInitialProviderConfig(settings.providerConfigs[settings.providerId]);
-      setInitialGlobalSettings(settings.globalSettings);
-      setIsLoaded(true);
+    storageManager.loadGlobalSettings().then((settings) => {
+      setInitialGlobalSettings(settings);
+      setGlobalsLoaded(true);
     });
   }, []);
-
-  const saveProviderConfig = (newSettings: Record<string, any>) => {
-    const provider =
-      providerDefinitions[providerId as keyof typeof providerDefinitions];
-
-    const parsed = provider?.settingsSchema.safeParse(newSettings);
-    if (!parsed?.success) {
-      return;
-    }
-
-    void storageManager
-      .saveProviderConfig(providerId, parsed.data)
-      .then(syncStoredSettings);
-  };
 
   const saveGlobalSettings = (newSettings: GlobalSettings) => {
     const parsed = globalSettingsSchema.safeParse(newSettings);
@@ -116,7 +90,7 @@ function usePersistedSettings() {
       Brownfield.sendMessage({
         type: "settingsUpdated",
         data: {
-          providerId,
+          providerId: data.providerId,
           globalSettings: parsed.data,
         },
       });
@@ -125,12 +99,7 @@ function usePersistedSettings() {
 
   return {
     isLoaded,
-    providerId,
-    setProviderId,
-    initialProviderConfig,
     initialGlobalSettings,
-    setInitialProviderConfig,
-    saveProviderConfig,
     saveGlobalSettings,
   };
 }
@@ -198,16 +167,8 @@ export default function SettingsScreen() {
         console.error("Failed to check onboarding status", error);
       });
   }, [router, onboarding, select]);
-  const {
-    isLoaded,
-    providerId,
-    setProviderId,
-    initialProviderConfig,
-    initialGlobalSettings,
-    setInitialProviderConfig,
-    saveProviderConfig,
-    saveGlobalSettings,
-  } = usePersistedSettings();
+  const { isLoaded, initialGlobalSettings, saveGlobalSettings } =
+    usePersistedSettings();
 
   useEffect(() => {
     if (isLoaded && fontsLoaded) {
@@ -225,33 +186,6 @@ export default function SettingsScreen() {
 
   const accessibilityEnabled =
     Platform.OS === "web" ? extensionEnabled : androidAccessibilityEnabled;
-
-  // Handle provider change - load saved settings for the new provider
-  const handleProviderChange = async (option: Option) => {
-    const newProviderId = option?.value || providerId;
-    const nextProviderConfig =
-      await storageManager.loadProviderConfig(newProviderId);
-
-    setProviderId(newProviderId);
-    setInitialProviderConfig(nextProviderConfig);
-
-    await storageManager.ensureProviderConfig(newProviderId);
-    await storageManager.saveProviderId(newProviderId);
-    await syncStoredSettings();
-  };
-
-  const handleUseApiKey = () => {
-    const provider = Object.entries(providerDefinitions).find(
-      ([key, definition]) =>
-        key !== "coreplyCloudStateful" &&
-        "stateful" in definition &&
-        definition.stateful,
-    );
-    if (provider) {
-      const [value, definition] = provider;
-      void handleProviderChange({ value, label: definition.name });
-    }
-  };
 
   const handleTogglePress = () => {
     if (Platform.OS === "web") {
@@ -357,102 +291,48 @@ export default function SettingsScreen() {
                       </Button>
                     </View>
                   </View>
-                  <View className="border-t border-border pt-3">
-                    <View className="mb-2 flex-row items-center justify-between gap-2 px-3">
-                      <Text className="text-lg font-semibold">
-                        {providerId === "coreplyCloudStateful"
-                          ? t`Coreply Cloud`
-                          : t`API Provider`}
-                      </Text>
-                      {isLoaded && providerId !== "coreplyCloudStateful" && (
+                  <ProviderSection>
+                    {sessionError && sessionError.status !== 401 ? (
+                      <CloudSessionError
+                        onRetry={() => void refetchSession()}
+                      />
+                    ) : session?.user ? (
+                      <View className="gap-4">
+                        <CoreplyCloudUsage
+                          client={billingClient}
+                          userId={session.user.id}
+                        >
+                          <GetMoreUsageButton userId={session.user.id} />
+                        </CoreplyCloudUsage>
                         <Button
-                          variant="ghost"
-                          className="px-0"
-                          onPress={() =>
-                            void handleProviderChange({
-                              value: "coreplyCloudStateful",
-                              label: "Coreply Cloud",
-                            })
-                          }
+                          variant="outline"
+                          onPress={() => router.push("/cloud-account")}
                         >
                           <Text>
-                            <Trans>Use Coreply Cloud</Trans>
-                          </Text>
-                        </Button>
-                      )}
-                    </View>
-                    {providerId !== "coreplyCloudStateful" && (
-                      <View className="mb-4 px-3">
-                        <ProviderSelector
-                          selectedProviderKey={providerId}
-                          onProviderChange={handleProviderChange}
-                        />
-                      </View>
-                    )}
-                    {isLoaded ? (
-                      <View className="px-3">
-                        {providerId === "coreplyCloudStateful" ? (
-                          sessionError && sessionError.status !== 401 ? (
-                            <CloudSessionError
-                              onRetry={() => void refetchSession()}
-                            />
-                          ) : session?.user ? (
-                            <View className="gap-4">
-                              <CoreplyCloudUsage
-                                client={billingClient}
-                                userId={session.user.id}
-                              >
-                                <GetMoreUsageButton userId={session.user.id} />
-                              </CoreplyCloudUsage>
-                              <Button
-                                variant="outline"
-                                onPress={() => router.push("/cloud-account")}
-                              >
-                                <Text>
-                                  <Trans>Manage account</Trans>
-                                </Text>
-                              </Button>
-                            </View>
-                          ) : session && !session.user ? (
-                            <CloudSessionError
-                              onRetry={() => void refetchSession()}
-                            />
-                          ) : !sessionChecked ? (
-                            <Text className="text-sm text-muted-foreground">
-                              <Trans>Checking your session...</Trans>
-                            </Text>
-                          ) : (
-                              <CoreplyCloudSignIn
-                                authClient={authClient}
-                                configured={cloudConfigured}
-                                extensionSignInUrl={
-                                  isBrowserExtension()
-                                    ? process.env.EXPO_PUBLIC_COREPLY_CLOUD_URL
-                                    : undefined
-                                }
-                              />
-                          )
-                        ) : (
-                          <ProviderSettingsForm
-                            providerId={providerId}
-                            settings={initialProviderConfig}
-                            onChange={saveProviderConfig}
-                          />
-                        )}
-                      </View>
-                    ) : null}
-                    {isLoaded && providerId === "coreplyCloudStateful" && (
-                      <View className="px-3">
-                        <Button variant="ghost" onPress={handleUseApiKey}>
-                          <Text>
-                            <Trans>
-                              Use an API key or third-party provider
-                            </Trans>
+                            <Trans>Manage account</Trans>
                           </Text>
                         </Button>
                       </View>
+                    ) : session && !session.user ? (
+                      <CloudSessionError
+                        onRetry={() => void refetchSession()}
+                      />
+                    ) : !sessionChecked ? (
+                      <Text className="text-sm text-muted-foreground">
+                        <Trans>Checking your session...</Trans>
+                      </Text>
+                    ) : (
+                      <CoreplyCloudSignIn
+                        authClient={authClient}
+                        configured={cloudConfigured}
+                        extensionSignInUrl={
+                          isBrowserExtension()
+                            ? process.env.EXPO_PUBLIC_COREPLY_CLOUD_URL
+                            : undefined
+                        }
+                      />
                     )}
-                  </View>
+                  </ProviderSection>
                   <View className="border-t border-border">
                     <View className="pt-3 px-3">
                       <Text
