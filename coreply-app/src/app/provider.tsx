@@ -10,7 +10,6 @@ import { useProviderSettings } from "@/components/use-provider-settings";
 import {
   AlertDialog,
   AlertDialogContent,
-  AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
@@ -80,20 +79,16 @@ function ProviderEditor({
       </ScrollView>
       <AlertDialog open={confirm} onOpenChange={setConfirm}>
         <AlertDialogContent portalHost="coreplyPortal">
-          <AlertDialogTitle>{provider.name}</AlertDialogTitle>
           <DeleteConfiguration
+            providerName={provider.name}
             onDelete={async () => {
               deleting.current = true;
               await setConfig(id, null);
               setConfirm(false);
               router.back();
             }}
+            onCancel={() => setConfirm(false)}
           />
-          <Button variant="ghost" onPress={() => setConfirm(false)}>
-            <Text>
-              <Trans>Cancel</Trans>
-            </Text>
-          </Button>
         </AlertDialogContent>
       </AlertDialog>
     </KeyboardAvoidingView>

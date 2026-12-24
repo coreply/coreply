@@ -9,6 +9,8 @@ import {
   AlertDialog,
   AlertDialogContent,
   AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import {
@@ -179,42 +181,54 @@ export function ProviderSection({ children }: { children: ReactNode }) {
         }}
       >
         <AlertDialogContent portalHost="coreplyPortal">
-          <AlertDialogTitle>
-            {deleting ? providerDefinitions[deleting].name : ""}
-          </AlertDialogTitle>
           {deleting && (
             <DeleteConfiguration
+              providerName={providerDefinitions[deleting].name}
               onDelete={async () => {
                 await setConfig(deleting, null);
                 setDeleting(undefined);
               }}
+              onCancel={() => setDeleting(undefined)}
             />
           )}
-          <Button variant="ghost" onPress={() => setDeleting(undefined)}>
-            <Text>
-              <Trans>Cancel</Trans>
-            </Text>
-          </Button>
         </AlertDialogContent>
       </AlertDialog>
     </View>
   );
 }
 
-export function DeleteConfiguration({ onDelete }: { onDelete: () => void }) {
+export function DeleteConfiguration({
+  providerName,
+  onDelete,
+  onCancel,
+}: {
+  providerName: string;
+  onDelete: () => void;
+  onCancel: () => void;
+}) {
   return (
     <>
-      <AlertDialogDescription>
-        <Trans>
-          This removes the saved credentials. Profiles using this provider will
-          follow the global default.
-        </Trans>
-      </AlertDialogDescription>
-      <Button variant="destructive" onPress={onDelete}>
-        <Text>
-          <Trans>Delete configuration</Trans>
-        </Text>
-      </Button>
+      <AlertDialogHeader>
+        <AlertDialogTitle className="font-sans">{providerName}</AlertDialogTitle>
+        <AlertDialogDescription className="max-w-md font-sans">
+          <Trans>
+            This removes the saved credentials. Profiles using this provider
+            will follow the global default.
+          </Trans>
+        </AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <Button variant="outline" onPress={onCancel}>
+          <Text className="font-sans">
+            <Trans>Cancel</Trans>
+          </Text>
+        </Button>
+        <Button variant="destructive" onPress={onDelete}>
+          <Text className="font-sans">
+            <Trans>Delete configuration</Trans>
+          </Text>
+        </Button>
+      </AlertDialogFooter>
     </>
   );
 }

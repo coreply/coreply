@@ -436,52 +436,51 @@ msgstr "Oui"
 msgid "You already have a subscription"
 msgstr "Vous avez déjà un abonnement"
 
-#: src/components/provider-section.tsx:167
+#: src/components/provider-section.tsx:169
 msgid "Add provider"
 msgstr "Ajouter un fournisseur"
 
-#: src/app/provider.tsx:94
-#: src/components/provider-section.tsx:195
+#: src/components/provider-section.tsx:223
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/components/provider-section.tsx:106
-#: src/components/provider-section.tsx:148
+#: src/components/provider-section.tsx:108
+#: src/components/provider-section.tsx:150
 msgid "Default"
 msgstr "Par défaut"
 
-#: src/components/provider-section.tsx:153
+#: src/components/provider-section.tsx:155
 msgid "Default · Incomplete"
 msgstr "Par défaut · Incomplet"
 
-#: src/app/provider.tsx:75
-#: src/components/provider-section.tsx:88
-#: src/components/provider-section.tsx:215
+#: src/app/provider.tsx:74
+#: src/components/provider-section.tsx:90
+#: src/components/provider-section.tsx:228
 msgid "Delete configuration"
 msgstr "Supprimer la configuration"
 
-#: src/components/provider-section.tsx:153
+#: src/components/provider-section.tsx:155
 msgid "Incomplete"
 msgstr "Incomplet"
 
-#: src/components/provider-section.tsx:120
+#: src/components/provider-section.tsx:122
 msgid "No third-party providers configured yet. Add one below to use your own API key."
 msgstr ""
 
-#: src/components/provider-section.tsx:62
+#: src/components/provider-section.tsx:64
 msgid "Options for {name}"
 msgstr "Options de {name}"
 
-#: src/components/provider-section.tsx:77
+#: src/components/provider-section.tsx:79
 msgid "Set as default provider"
 msgstr "Définir comme fournisseur par défaut"
 
 #. placeholder {0}: providerDefinitions[providerId].name
-#: src/components/provider-section.tsx:163
+#: src/components/provider-section.tsx:165
 msgid "The default provider {0} needs setup. Add it again or choose another default."
 msgstr "Le fournisseur par défaut {0} doit être configuré. Ajoutez-le à nouveau ou choisissez un autre fournisseur par défaut."
 
-#: src/components/provider-section.tsx:114
+#: src/components/provider-section.tsx:116
 msgid "Third Party Providers"
 msgstr "Fournisseurs tiers"
 
@@ -489,6 +488,6 @@ msgstr "Fournisseurs tiers"
 msgid "This provider needs setup. Configure it in Settings or choose another provider."
 msgstr "Configurez ce fournisseur dans les paramètres ou choisissez-en un autre."
 
-#: src/components/provider-section.tsx:209
+#: src/components/provider-section.tsx:215
 msgid "This removes the saved credentials. Profiles using this provider will follow the global default."
 msgstr "Les identifiants enregistrés seront supprimés. Les profils utilisant ce fournisseur suivront le réglage global par défaut."
