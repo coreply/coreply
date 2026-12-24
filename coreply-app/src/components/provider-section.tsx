@@ -19,6 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  useDropdownMenuContext,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -29,10 +30,32 @@ import {
   providerStatus,
   type ProviderId,
 } from "@/lib/provider-status";
+import { cn } from "@/lib/utils";
 import { useProviderSettings } from "./use-provider-settings";
 
 function editProvider(id: string) {
   router.push({ pathname: "/provider", params: { id } });
+}
+
+function ProviderMenuTrigger({ name }: { name: string }) {
+  const { t } = useLingui();
+  const { open } = useDropdownMenuContext();
+  return (
+    <DropdownMenuTrigger asChild>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t`Options for ${name}`}
+        className="size-10 items-center justify-center"
+      >
+        {({ pressed }) => (
+          <Icon
+            as={EllipsisVertical}
+            className={pressed || open ? "text-foreground" : "text-muted-foreground"}
+          />
+        )}
+      </Pressable>
+    </DropdownMenuTrigger>
+  );
 }
 
 export function ProviderSection({ children }: { children: ReactNode }) {
@@ -54,21 +77,9 @@ export function ProviderSection({ children }: { children: ReactNode }) {
   const configured = rows.filter((row) => row.status !== "unconfigured");
 
   function menuButton(id: ProviderId) {
-    const name = providerDefinitions[id].name;
     return (
-      <DropdownMenu className="self-center">
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            accessibilityLabel={t`Options for ${name}`}
-          >
-            <Icon
-              as={EllipsisVertical}
-              className="size-5 text-muted-foreground"
-            />
-          </Button>
-        </DropdownMenuTrigger>
+      <DropdownMenu className={id === cloudId ? "self-center" : "absolute right-0"}>
+        <ProviderMenuTrigger name={providerDefinitions[id].name} />
         <DropdownMenuContent portalHost="coreplyPortal" align="end">
           <DropdownMenuItem
             onPress={async () => {
@@ -99,7 +110,7 @@ export function ProviderSection({ children }: { children: ReactNode }) {
 
   return (
     <View className="border-t border-border px-3 pt-3 gap-3">
-      <View className="flex-row items-center gap-2">
+      <View className="min-h-10 flex-row items-center gap-2">
         <Text className="flex-1 text-lg font-semibold">
           <Trans>Coreply Cloud</Trans>
         </Text>
@@ -127,14 +138,15 @@ export function ProviderSection({ children }: { children: ReactNode }) {
       )}
       {configured.map(({ id, status }) => {
         const provider = providerDefinitions[id];
+        const hasMenu = status === "configured" && id !== providerId;
         return (
-          <View
-            key={id}
-            className="min-h-16 flex-row items-stretch border border-border bg-form"
-          >
+          <View key={id} className="relative justify-center">
             <Pressable
               accessibilityRole="button"
-              className="flex-1 flex-row items-center gap-2 px-3 py-3 active:bg-muted hover:bg-muted"
+              className={cn(
+                "min-h-16 w-full flex-row items-center gap-2 border border-border bg-form px-3 py-3 active:bg-muted hover:bg-muted",
+                hasMenu && "pr-10",
+              )}
               onPress={() => editProvider(id)}
             >
               <View className="flex-1 gap-1">
@@ -156,7 +168,7 @@ export function ProviderSection({ children }: { children: ReactNode }) {
                 </Text>
               )}
             </Pressable>
-            {status === "configured" && id !== providerId && menuButton(id)}
+            {hasMenu && menuButton(id)}
           </View>
         );
       })}
