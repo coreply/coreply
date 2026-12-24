@@ -54,12 +54,11 @@ export function ProviderSection({ children }: { children: ReactNode }) {
   function menuButton(id: ProviderId) {
     const name = providerDefinitions[id].name;
     return (
-      <DropdownMenu>
+      <DropdownMenu className="self-center">
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
             size="icon"
-            className="self-center"
             accessibilityLabel={t`Options for ${name}`}
           >
             <Icon
@@ -115,12 +114,14 @@ export function ProviderSection({ children }: { children: ReactNode }) {
         <Trans>Third Party Providers</Trans>
       </Text>
       {configured.length === 0 && (
-        <Text className="text-sm text-muted-foreground">
-          <Trans>
-            No third-party providers configured yet. Add one below to use your
-            own API key.
-          </Trans>
-        </Text>
+        <View className="w-full items-center justify-center border border-border bg-form p-6">
+          <Text className="text-center font-sans text-sm text-muted-foreground">
+            <Trans>
+              No third-party providers configured yet. Add one below to use your
+              own API key.
+            </Trans>
+          </Text>
+        </View>
       )}
       {configured.map(({ id, status }) => {
         const provider = providerDefinitions[id];

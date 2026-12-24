@@ -436,31 +436,31 @@ msgstr "Ja"
 msgid "You already have a subscription"
 msgstr "Du har redan en prenumeration"
 
-#: src/components/provider-section.tsx:166
+#: src/components/provider-section.tsx:167
 msgid "Add provider"
 msgstr "Lägg till leverantör"
 
 #: src/app/provider.tsx:94
-#: src/components/provider-section.tsx:194
+#: src/components/provider-section.tsx:195
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: src/components/provider-section.tsx:107
-#: src/components/provider-section.tsx:147
+#: src/components/provider-section.tsx:106
+#: src/components/provider-section.tsx:148
 msgid "Default"
 msgstr "Standard"
 
-#: src/components/provider-section.tsx:152
+#: src/components/provider-section.tsx:153
 msgid "Default · Incomplete"
 msgstr "Standard · Ofullständig"
 
 #: src/app/provider.tsx:75
-#: src/components/provider-section.tsx:89
-#: src/components/provider-section.tsx:214
+#: src/components/provider-section.tsx:88
+#: src/components/provider-section.tsx:215
 msgid "Delete configuration"
 msgstr "Ta bort konfiguration"
 
-#: src/components/provider-section.tsx:152
+#: src/components/provider-section.tsx:153
 msgid "Incomplete"
 msgstr "Ofullständig"
 
@@ -468,20 +468,20 @@ msgstr "Ofullständig"
 msgid "No third-party providers configured yet. Add one below to use your own API key."
 msgstr ""
 
-#: src/components/provider-section.tsx:63
+#: src/components/provider-section.tsx:62
 msgid "Options for {name}"
 msgstr "Alternativ för {name}"
 
-#: src/components/provider-section.tsx:78
+#: src/components/provider-section.tsx:77
 msgid "Set as default provider"
 msgstr "Ange som standardleverantör"
 
 #. placeholder {0}: providerDefinitions[providerId].name
-#: src/components/provider-section.tsx:162
+#: src/components/provider-section.tsx:163
 msgid "The default provider {0} needs setup. Add it again or choose another default."
 msgstr "Standardleverantören {0} behöver konfigureras. Lägg till den igen eller välj en annan standardleverantör."
 
-#: src/components/provider-section.tsx:115
+#: src/components/provider-section.tsx:114
 msgid "Third Party Providers"
 msgstr "Tredjepartsleverantörer"
 
@@ -489,6 +489,6 @@ msgstr "Tredjepartsleverantörer"
 msgid "This provider needs setup. Configure it in Settings or choose another provider."
 msgstr "Konfigurera leverantören i inställningarna eller välj en annan."
 
-#: src/components/provider-section.tsx:208
+#: src/components/provider-section.tsx:209
 msgid "This removes the saved credentials. Profiles using this provider will follow the global default."
 msgstr "Sparade inloggningsuppgifter tas bort. Profiler som använder leverantören följer sedan det globala standardvalet."
