@@ -12,6 +12,13 @@ import {
   statefulGenerateTextDefaults,
 } from "../settings";
 
+// Anthropic fails the CORS preflight of browser requests without this header.
+function getProviderHeaders(baseURL: string) {
+  return new URL(baseURL).hostname === "api.anthropic.com"
+    ? { "anthropic-dangerous-direct-browser-access": "true" }
+    : undefined;
+}
+
 const settingsSchema = z.object({
   name: z
     .string()
@@ -50,6 +57,7 @@ const config = {
     return createOpenAICompatible({
       ...settings.provider,
       name: settings.name,
+      headers: getProviderHeaders(settings.provider.baseURL),
     })(settings.model);
   },
 };
