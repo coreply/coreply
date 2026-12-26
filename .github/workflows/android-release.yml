@@ -1,0 +1,222 @@
+name: Android release
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Choose one build and destination
+        type: choice
+        required: true
+        options: [apk-artifact, bundle-artifact, github-release, play-internal]
+      reuse_run_id:
+        description: Optional original run ID from its URL for a second destination on this commit
+        type: string
+        required: false
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      number: ${{ steps.release.outputs.number }}
+      tag: ${{ steps.version.outputs.tag }}
+    env:
+      PLAY: ${{ inputs.destination == 'bundle-artifact' || inputs.destination == 'play-internal' }}
+      EXPO_PUBLIC_COREPLY_CLOUD_URL: https://cloud.coreply.app
+      VITE_COREPLY_CLOUD_URL: https://cloud.coreply.app
+      EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: ${{ secrets.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID }}
+      EXPO_PUBLIC_REVENUECAT_API_KEY: ${{ secrets.EXPO_PUBLIC_REVENUECAT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select release number
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_ID: ${{ inputs.reuse_run_id }}
+        run: |
+          number=$GITHUB_RUN_NUMBER
+          if [[ -n "$PRIOR_ID" ]]; then
+            [[ "$PRIOR_ID" =~ ^[1-9][0-9]*$ ]]
+            prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_ID")
+            jq -e --arg sha "$GITHUB_SHA" '
+              .head_sha == $sha and .conclusion == "success" and
+              .path == ".github/workflows/android-release.yml"
+            ' <<< "$prior" || { echo "Choose a successful Android run on this commit"; exit 1; }
+            jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_ID/jobs")
+            label=$(jq -er '.jobs[] | select(.conclusion == "success" and (.name | startswith("Sign v"))) | .name' <<< "$jobs")
+            [[ "$label" =~ ^Sign[[:space:]]v([0-9]+[.][0-9]+[.][0-9]+)[[:space:]]run[[:space:]]([0-9]+)$ ]]
+            echo "REUSE_VERSION=${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+            number=${BASH_REMATCH[2]}
+            (( number > 0 && number < GITHUB_RUN_NUMBER ))
+          fi
+          echo "RELEASE_NUMBER=$number" >> "$GITHUB_ENV"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+      - id: version
+        run: |
+          : "${EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID:?Set the Google web client ID}"
+          if [[ "$PLAY" == true && "$EXPO_PUBLIC_REVENUECAT_API_KEY" != goog_* ]]; then
+            echo "Set the public RevenueCat Google Play SDK key"
+            exit 1
+          fi
+          python3 <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+
+          gradle = Path("coreply-app/android/app/build.gradle")
+          source = gradle.read_text()
+
+          name_pattern = r'^( *versionName = ")([0-9]+\.[0-9]+\.[0-9]+)"$'
+          code_pattern = r'^( *versionCode = )([0-9]+)$'
+          names = re.findall(name_pattern, source, re.M)
+          codes = re.findall(code_pattern, source, re.M)
+          if len(names) != 1 or len(codes) != 1:
+              raise SystemExit("Expected one numeric versionCode and one X.Y.Z versionName")
+
+          version = os.getenv("REUSE_VERSION")
+          if not version:
+              version = names[0][1]
+              tags = subprocess.check_output(["git", "tag", "--list", "v*"], text=True)
+              stable = [tuple(map(int, tag[1:].split("."))) for tag in tags.splitlines()
+                        if re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag)]
+              latest = max(stable, default=None)
+              if latest and tuple(map(int, version.split("."))) <= latest:
+                  major, minor, patch = latest
+                  version = f"{major}.{minor}.{patch + 1}"
+
+          offset = int(os.environ["RELEASE_NUMBER"])
+          code = int(codes[0][1]) + offset
+          source = re.sub(name_pattern, lambda m: m[1] + version + '"', source, flags=re.M)
+          source = re.sub(code_pattern, lambda m: m[1] + str(code), source, flags=re.M)
+          if code > 2100000000:
+              raise SystemExit("Play versionCode limit exceeded")
+          gradle.write_text(source)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"tag=v{version}", file=output)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Android {version} (code {code}) · Release number {offset}", file=summary)
+          PY
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.1'
+          cache-disabled: true
+      - run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+          pnpm install --frozen-lockfile
+          pnpm run build:wrapper
+          pnpm --filter coreply-app run i18n:compile
+      - working-directory: coreply-app/android
+        run: |
+          if [[ "$PLAY" == true ]]; then
+            gradle --no-daemon -PbillingVariant=rc :app:bundleRelease
+            cp app/build/outputs/bundle/release/app-release.aab unsigned.aab
+          else
+            gradle --no-daemon -PbillingVariant=web :app:assembleRelease
+            cp app/build/outputs/apk/release/app-release-unsigned.apk unsigned.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: coreply-app/android/unsigned.*
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    name: Sign ${{ needs.build.outputs.tag }} run ${{ needs.build.outputs.number }}
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: ${{ (inputs.destination == 'bundle-artifact' || inputs.destination == 'play-internal') && 'android-play' || 'android-apk' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - if: inputs.destination == 'apk-artifact' || inputs.destination == 'github-release'
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;37.0.0"'
+      - name: Sign and verify
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -eu
+          umask 077
+          ks=$(mktemp)
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "${KEYSTORE_BASE64:?}" | base64 --decode > "$ks"
+          unset KEYSTORE_BASE64
+          mkdir signed
+          out="signed/Coreply-$TAG"
+          if [[ -f unsigned.aab ]]; then
+            jarsigner -keystore "$ks" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD \
+              -signedjar "$out.aab" unsigned.aab "$KEY_ALIAS"
+            jarsigner -verify "$out.aab" | grep -F 'jar verified.'
+          else
+            tools="$ANDROID_HOME/build-tools/37.0.0"
+            "$tools/zipalign" -P 16 -f 4 unsigned.apk aligned.apk
+            "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$out.apk" aligned.apk
+            "$tools/apksigner" verify --print-certs "$out.apk"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed
+          path: |
+            signed/*.apk
+            signed/*.aab
+          if-no-files-found: error
+
+  github:
+    if: inputs.destination == 'github-release'
+    needs: [build, sign]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>check.log; then
+            echo "Tag already exists. Start a fresh run without reuse_run_id."
+            exit 1
+          fi
+          grep -q "HTTP 404" check.log || { cat check.log; exit 1; }
+          gh release create "$TAG" ./*.apk --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --generate-notes --title "Coreply $TAG"
+
+  play:
+    if: inputs.destination == 'play-internal'
+    needs: sign
+    runs-on: ubuntu-24.04
+    environment: play-publish
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed
+      - uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: app.coreply.coreplyapp
+          releaseFiles: '*.aab'
+          track: internal
+          status: completed
