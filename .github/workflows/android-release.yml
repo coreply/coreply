@@ -213,7 +213,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: signed
-      - uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
+      - uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: app.coreply.coreplyapp
