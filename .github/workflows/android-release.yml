@@ -28,8 +28,8 @@ jobs:
       PLAY: ${{ inputs.destination == 'bundle-artifact' || inputs.destination == 'play-internal' }}
       EXPO_PUBLIC_COREPLY_CLOUD_URL: https://cloud.coreply.app
       VITE_COREPLY_CLOUD_URL: https://cloud.coreply.app
-      EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: ${{ vars.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID }}
-      EXPO_PUBLIC_REVENUECAT_API_KEY: ${{ vars.EXPO_PUBLIC_REVENUECAT_API_KEY }}
+      EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: ${{ secrets.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID }}
+      EXPO_PUBLIC_REVENUECAT_API_KEY: ${{ secrets.EXPO_PUBLIC_REVENUECAT_API_KEY }}
     steps:
       - uses: actions/checkout@v5
         with:
