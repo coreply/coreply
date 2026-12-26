@@ -13,7 +13,7 @@ Use the **signed** artifact. The intermediate unsigned artifact expires after on
 
 ## Set up GitHub
 
-1. Under Settings → Secrets and variables → Actions → Variables, add EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID (OAuth web client ID) and EXPO_PUBLIC_REVENUECAT_API_KEY (public Android SDK key beginning with goog_). Both cloud URLs default to https://cloud.coreply.app in the workflow. Register Android OAuth clients for the package and actual distribution certificate SHA-1 fingerprints, including the Play app signing certificate.
+1. Under Settings → Secrets and variables → Actions → Secrets, create two repository secrets for EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID (OAuth web client ID) and EXPO_PUBLIC_REVENUECAT_API_KEY (public Android SDK key beginning with goog_). Expo embeds these public values in the app. Never use an OAuth client secret or a RevenueCat private key here. Both cloud URLs default to https://cloud.coreply.app in the workflow. Register Android OAuth clients for the package and actual distribution certificate SHA-1 fingerprints, including the Play app signing certificate.
 2. In Settings → Environments, create android-apk and android-play. Limit deployments to the protected v3 branch and require a reviewer where available. Put the four secrets below in each environment separately. Only configure the destinations you use.
 3. For automated Play uploads create play-publish with the same restrictions. Store only PLAY_SERVICE_ACCOUNT_JSON there. Protect workflow edits with code review.
 
