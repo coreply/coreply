@@ -204,12 +204,26 @@ describe("provider management", () => {
     expect(providerStatus(id, await manager.loadProviderConfig(id))).toBe("configured");
     expect(await manager.loadProviderId()).toBe("coreplyCloudStateful");
     await manager.saveProviderId(id);
-    const cleared = { ...valid, provider: { apiKey: " " } };
+    const cleared = { ...valid, provider: {} };
     await manager.saveProviderConfig(id, cleared);
     expect(await manager.loadProviderConfig(id)).toEqual(cleared);
     expect(providerStatus(id, cleared)).toBe("incomplete");
     expect(await manager.loadProviderId()).toBe(id);
   });
+
+  it.each(["azureStateful", "googleVertexStateful", "openaiStateful"] as const)(
+    "uses the %s schema as the sole completeness check",
+    (key) => {
+      const definition = providerDefinitions[key];
+      const config = {
+        ...definition.settingsDefaults,
+        model: "example",
+        provider: key === "openaiStateful" ? { apiKey: " " } : {},
+      };
+      expect(definition.settingsSchema.safeParse(config).success).toBe(true);
+      expect(providerStatus(key, config)).toBe("configured");
+    },
+  );
 
   it("guards the default and restores only affected profiles to inheritance", async () => {
     const { manager } = createStore("web");
