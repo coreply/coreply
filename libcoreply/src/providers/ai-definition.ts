@@ -44,7 +44,7 @@ export function defineStatelessAIProvider<
 export function defineStatefulAIProvider<
   Settings extends z.output<ReturnType<typeof createStatefulSettingsSchema>>,
   Defaults extends Record<string, unknown>,
->(config: AIProviderConfig<Settings, Defaults>) {
+>(config: Omit<AIProviderConfig<Settings, Defaults>, "deprecatedDescription">) {
   return {
     name: config.name,
     description: config.description,

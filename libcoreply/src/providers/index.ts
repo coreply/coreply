@@ -12,6 +12,7 @@ import { mistralProvider, mistralStatefulProvider } from "./definitions/mistral"
 import { openaiProvider, openaiStatefulProvider } from "./definitions/openai";
 import { openaiCompatibleProvider, openaiCompatibleStatefulProvider } from "./definitions/openai-compatible";
 import { openrouterProvider, openrouterStatefulProvider } from "./definitions/openrouter";
+import { trustedrouterStatefulProvider } from "./definitions/trustedrouter";
 import { xaiProvider, xaiStatefulProvider } from "./definitions/xai";
 
 export const providerDefinitions = {
@@ -19,6 +20,7 @@ export const providerDefinitions = {
   openaiStateful: openaiStatefulProvider,
   openaiCompatibleStateful: openaiCompatibleStatefulProvider,
   openrouterStateful: openrouterStatefulProvider,
+  trustedrouterStateful: trustedrouterStatefulProvider,
   azureStateful: azureStatefulProvider,
   xaiStateful: xaiStatefulProvider,
   mistralStateful: mistralStatefulProvider,
