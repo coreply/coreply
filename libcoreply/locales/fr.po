@@ -244,6 +244,11 @@ msgid "Use Coreply with an OpenRouter API key. Use the new OpenRouter provider i
 msgstr "Utilisez Coreply avec une clé API OpenRouter. Utilisez plutôt le nouveau fournisseur OpenRouter."
 
 #. js-lingui-explicit-id
+#: ../libcoreply/src/providers/definitions/trustedrouter.ts:19
+msgid "Use Coreply with a TrustedRouter API key."
+msgstr "Utilisez Coreply avec une clé API TrustedRouter."
+
+#. js-lingui-explicit-id
 #: ../libcoreply/src/providers/definitions/xai.ts:19
 msgid "Use Coreply with an xAI API key."
 msgstr "Utilisez Coreply avec une clé API xAI."

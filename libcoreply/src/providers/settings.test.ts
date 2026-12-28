@@ -12,7 +12,7 @@ describe("provider settings contract", () => {
     expect(Object.keys(providerDefinitions).sort()).toEqual([
       ...aiProviderIds,
       ...aiProviderIds.map((id) => `${id}Stateful`),
-      "coreplyCloud", "coreplyCloudStateful", "fim", "advanced",
+      "coreplyCloud", "coreplyCloudStateful", "trustedrouterStateful", "fim", "advanced",
     ].sort());
   });
 

@@ -88,7 +88,7 @@ the app.
 
 #### Third-party Providers
 
-Coreply supports providers including Google AI Studio, Groq, OpenRouter, OpenAI, and Mistral; see the [provider documentation](https://docs.coreply.app/providers/overview) for the complete list of providers and setup guides.
+Coreply supports providers including Google AI Studio, Groq, OpenRouter, TrustedRouter, OpenAI, and Mistral; see the [provider documentation](https://docs.coreply.app/providers/overview) for the complete list of providers and setup guides.
 
 ## Build From Source
 
