@@ -15,6 +15,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object passed directly to AI SDK providerOptions. Include the provider namespace in the object key, for example {"mistral": {...}}'));
 
 const config = {
+  modelsDevId: "mistral",
   name: "Mistral",
   description: /* i18n */ "Use Coreply with a Mistral API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with a Mistral API key. Use the new Mistral provider instead.",
@@ -22,7 +23,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"mistral": {"reasoningEffort": "low"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createMistral(settings.provider)(settings.model);

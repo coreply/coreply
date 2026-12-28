@@ -15,6 +15,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object passed directly to AI SDK providerOptions. Include the provider namespace in the object key, for example {"groq": {...}}'));
 
 const config = {
+  modelsDevId: "groq",
   name: "Groq",
   description: /* i18n */ "Use Coreply with a Groq API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with a Groq API key. Use the new Groq provider instead.",
@@ -22,7 +23,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"groq": {"reasoningEffort": "none"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createGroq(settings.provider)(settings.model);

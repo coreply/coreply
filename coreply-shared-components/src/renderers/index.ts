@@ -1,3 +1,4 @@
+import { renderers as suggestionRenderers } from "./suggestions";
 import { renderers as layoutRenderers } from "./layout";
 import { renderers as formRenderers } from "./form";
 import { renderers as inputRenderers } from "./input";
@@ -14,6 +15,7 @@ export const customRenderers = [
   ...layoutRenderers,
   ...formRenderers,
   ...sliderRenderers,
+  ...suggestionRenderers,
   ...inputRenderers,
   ...selectRenderers,
   ...checkboxRenderers,

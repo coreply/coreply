@@ -1,3 +1,4 @@
+import { generationOptions } from "./reasoning";
 import {
   generateText,
   type LanguageModel,
@@ -107,8 +108,9 @@ export class StatefulAIProviderInstance<
       contextAppendTemplate,
       ...generateTextSettings
     } = settings.generateText;
+    const model = this.createModel(settings);
     const result = await generateText({
-      model: this.createModel(settings),
+      model,
       instructions: Mustache.render(
         instructionsTemplate,
         { profileSystemPrompt },
@@ -117,9 +119,7 @@ export class StatefulAIProviderInstance<
       ),
       messages,
       ...generateTextSettings,
-      providerOptions: settings.providerOptions
-        ? JSON.parse(settings.providerOptions)
-        : undefined,
+      ...generationOptions(settings, typeof model === "string" ? undefined : model.provider),
       headers: settings.sessionAffinityHeader
         ? { [settings.sessionAffinityHeader]: sessionAffinityId }
         : undefined,

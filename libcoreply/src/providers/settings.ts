@@ -58,12 +58,18 @@ export function createStatefulGenerateTextSchema() {
   });
 }
 
+export const modelFields = {
+  model: z.string().describe(/* i18n */ "Model ID to use for text generation")
+    .meta({ control: "suggestions", source: "models", resetOnChange: "reasoning" }),
+  reasoning: z.string().optional().meta({ control: "reasoning" }),
+};
+
 export function createAISettingsSchema<ProviderSchema extends z.ZodType>(
   provider: ProviderSchema,
   providerOptions: ReturnType<typeof createProviderOptionsSchema>,
 ) {
   return z.object({
-    model: z.string().describe(/* i18n */ "Model ID to use for text generation"),
+    ...modelFields,
     provider,
     generateText: createGenerateTextSchema(),
     providerOptions,

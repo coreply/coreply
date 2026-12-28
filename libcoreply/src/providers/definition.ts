@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ProviderInstance, ProviderInstanceOptions } from "./instance";
 
 export interface ProviderDefinition {
+  modelsDevId?: string;
   name: string;
   description: string;
   stateful: boolean;

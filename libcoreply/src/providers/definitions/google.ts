@@ -15,6 +15,7 @@ const settingsSchema = createAISettingsSchema(z.object({
 }), createProviderOptionsSchema('Raw JSON object passed directly to AI SDK providerOptions. Include the provider namespace in the object key, for example {"google": {...}}'));
 
 const config = {
+  modelsDevId: "google",
   name: "Google (Gemini API)",
   description: /* i18n */ "Use Coreply with a Google Gemini API key.",
   deprecatedDescription: /* i18n */ "Use Coreply with a Google Gemini API key. Use the new Google (Gemini API) provider instead.",
@@ -22,7 +23,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"google": {"thinkingConfig": {"thinkingLevel": "minimal"}}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createGoogle(settings.provider)(settings.model);

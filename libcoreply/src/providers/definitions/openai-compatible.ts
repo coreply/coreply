@@ -6,6 +6,7 @@ import {
 } from "../ai-definition";
 import {
   createGenerateTextSchema,
+  modelFields,
   createProviderOptionsSchema,
   createStatefulGenerateTextSchema,
   generateTextDefaults,
@@ -17,9 +18,7 @@ const settingsSchema = z.object({
     .string()
     .default("openAICompatible")
     .describe("Provider namespace used for providerOptions"),
-  model: z
-    .string()
-    .describe("Model ID to use for text generation"),
+  ...modelFields,
   provider: z.object({
     apiKey: z
       .string()
@@ -36,6 +35,7 @@ const settingsSchema = z.object({
 });
 
 const config = {
+  modelsDevId: "openai",
   name: "OpenAI Compatible",
   description: /* i18n */ "Use Coreply with an OpenAI-compatible API endpoint and API key.",
   deprecatedDescription: /* i18n */ "Use an OpenAI-compatible API. Use the new OpenAI Compatible provider instead.",
@@ -44,7 +44,6 @@ const config = {
     name: "openAICompatible",
     provider: { baseURL: "https://api.openai.com/v1" },
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"openAICompatible": {"reasoningEffort": "none"}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createOpenAICompatible({

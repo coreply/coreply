@@ -5,7 +5,8 @@ import {
   and,
   type ControlProps,
 } from "@jsonforms/core";
-import { withJsonFormsControlProps } from "@jsonforms/react";
+import { reasoningOptions } from "libcoreply";
+import { useJsonForms, withJsonFormsControlProps } from "@jsonforms/react";
 import { View } from "react-native";
 import { Text, TextClassContext } from "../components/ui/text";
 import { useLingui } from "@lingui/react";
@@ -54,10 +55,14 @@ const SelectControl = ({
   errors,
   enabled,
   visible,
-}: ControlProps & { label?: string; required?: boolean }) => {
+}: ControlProps & {
+  schema: ControlProps["schema"] & { control?: string; optionSubtitles?: Record<string, string> };
+}) => {
   const { i18n } = useLingui();
   const options = getStringOptions(schema as Record<string, any>);
   const optionSubtitles = schema.optionSubtitles as Record<string, string> | undefined;
+  const display = (option: string) => schema.control === "reasoning" && option === "provider-default"
+    ? i18n._("Provider default") : option;
   const selectedOption =
     typeof data === "string"
       ? options.find((option) => option === data)
@@ -99,7 +104,7 @@ const SelectControl = ({
             disabled={!isEnabled}
             value={
               selectedOption
-                ? { value: selectedOption, label: selectedOption }
+                ? { value: selectedOption, label: display(selectedOption) }
                 : undefined
             }
             onValueChange={(value) => {
@@ -119,9 +124,7 @@ const SelectControl = ({
             </SelectTrigger>
             <SelectContent side="top" portalHost="coreplyPortal">
               {options.map((option) => (
-                <SelectItem key={option} label={option} value={option as any}>
-                  {option}
-                </SelectItem>
+                <SelectItem key={option} label={display(option)} value={option} />
               ))}
             </SelectContent>
           </Select>}
@@ -151,4 +154,27 @@ export const selectTester = rankWith(
 
 export const SelectRenderer = withJsonFormsControlProps(SelectControl);
 
-export const renderers = [{ tester: selectTester, renderer: SelectRenderer }];
+function ReasoningControl(props: ControlProps) {
+  const model = useJsonForms().core?.data?.model;
+  const options = reasoningOptions(props.config?.models?.[model]);
+  const supported = options.length > 1;
+  // The fallback is display-only. Never write catalog results into form data.
+  const value = supported && props.data ? props.data : "provider-default";
+  if (!options.includes(value)) options.push(value);
+  return (
+    <SelectControl
+      {...props}
+      data={value}
+      enabled={props.enabled && supported}
+      schema={{ ...props.schema, enum: options }}
+    />
+  );
+}
+
+export const renderers = [
+  { tester: selectTester, renderer: SelectRenderer },
+  {
+    tester: rankWith(20, and(uiTypeIs("Control"), schemaMatches(schema => "control" in schema && schema.control === "reasoning"))),
+    renderer: withJsonFormsControlProps(ReasoningControl),
+  },
+];

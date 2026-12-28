@@ -109,14 +109,15 @@ describe("StatefulAIProviderInstance", () => {
     await instance.request([context], "Hi", config);
 
     expect(generateTextMock.mock.calls[1]?.[0]?.messages).toHaveLength(3);
-    const expectedOptions = config.providerOptions ? JSON.parse(config.providerOptions) : undefined;
+    const expectedOptions = "providerOptions" in config && typeof config.providerOptions === "string"
+      ? JSON.parse(config.providerOptions) : undefined;
     if (providerId === "azure") {
       const promptCacheKey = generateTextMock.mock.calls[0]?.[0]?.providerOptions.azure.promptCacheKey;
       expect(promptCacheKey).toEqual(expect.any(String));
       expect(generateTextMock.mock.calls[1]?.[0]?.providerOptions.azure.promptCacheKey).toBe(promptCacheKey);
       expect(generateTextMock.mock.calls[0]?.[0]?.providerOptions).toEqual({
         ...expectedOptions,
-        azure: { ...expectedOptions.azure, promptCacheKey },
+        azure: { ...expectedOptions?.azure, promptCacheKey },
       });
     } else {
       expect(generateTextMock.mock.calls[0]?.[0]?.providerOptions).toEqual(expectedOptions);

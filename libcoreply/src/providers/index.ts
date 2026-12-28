@@ -54,3 +54,4 @@ export * from "./instance";
 export * from "./settings";
 export * from "./stateless";
 export * from "./stateful";
+export * from "./reasoning";

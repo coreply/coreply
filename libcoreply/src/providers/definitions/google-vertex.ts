@@ -29,6 +29,7 @@ const settingsSchema = createAISettingsSchema(
 );
 
 const config = {
+  modelsDevId: "google-vertex",
   name: "Google Vertex",
   description: /* i18n */ "Use Coreply with a Google Vertex API key or service account.",
   deprecatedDescription: /* i18n */ "Use Coreply with Google Vertex. Use the new Google Vertex provider instead.",
@@ -36,7 +37,6 @@ const config = {
   settingsDefaults: {
     provider: {},
     generateText: { ...generateTextDefaults },
-    providerOptions: '{"googleVertex": {"thinkingConfig": {"thinkingLevel": "minimal"}}}',
   },
   createModel(settings: z.output<typeof settingsSchema>) {
     return createGoogleVertex(settings.provider)(settings.model);
@@ -50,6 +50,5 @@ export const googleVertexStatefulProvider = defineStatefulAIProvider({
   settingsDefaults: {
     ...config.settingsDefaults,
     generateText: statefulGenerateTextDefaults,
-    providerOptions: '{"vertex": {"thinkingConfig": {"thinkingLevel": "minimal"}}}',
   },
 });
