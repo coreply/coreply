@@ -116,7 +116,7 @@ jobs:
           gradle-version: '9.4.1'
           cache-disabled: true
       - run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
           pnpm install --frozen-lockfile
           pnpm run build:wrapper
           pnpm --filter coreply-app run i18n:compile
