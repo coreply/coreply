@@ -140,7 +140,7 @@ jobs:
     name: Sign ${{ needs.build.outputs.tag }} run ${{ needs.build.outputs.number }}
     needs: build
     runs-on: ubuntu-24.04
-    environment: ${{ (inputs.destination == 'bundle-artifact' || inputs.destination == 'play-internal') && 'android-play' || 'android-apk' }}
+    environment: android-signing
     steps:
       - uses: actions/download-artifact@v4
         with:
