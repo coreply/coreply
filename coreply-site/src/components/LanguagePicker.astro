@@ -1,0 +1,28 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { locales } from "../i18n/locales";
+import { getMessages } from "../i18n/messages";
+import { Globe } from "@lucide/astro";
+const locale = Astro.currentLocale!;
+const t = getMessages(locale);
+---
+
+<label class="relative flex h-10 w-10 shrink-0 items-center justify-center text-[color:var(--cp-fg)] transition-colors hover:bg-[color:var(--cp-panel-soft)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[color:var(--cp-primary)]">
+  <Globe aria-hidden="true" class="h-5 w-5 shrink-0" stroke-width={1.5} />
+  <span class="sr-only">{t.language}</span>
+  <select data-language-picker class="absolute inset-0 h-full w-full min-w-0 cursor-pointer p-0 opacity-0">
+    {locales.map(({ id, name }) => (
+      <option value={getRelativeLocaleUrl(id, undefined, { normalizeLocale: false })} selected={id === locale} lang={id}>{name}</option>
+    ))}
+  </select>
+</label>
+
+<script>
+  document.querySelectorAll<HTMLSelectElement>("[data-language-picker]").forEach((picker) => {
+    picker.addEventListener("change", () => {
+      const target = new URL(picker.value, window.location.origin);
+      target.hash = window.location.hash;
+      window.location.assign(target);
+    });
+  });
+</script>

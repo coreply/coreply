@@ -5,8 +5,10 @@ packages:
   - coreply-shared-components
   - coreply-browser-extension
   - coreply-server
+  - coreply-site
 allowBuilds:
   esbuild: true
+  sharp: true
   spawn-sync: true
   workerd: true
 packageExtensions:

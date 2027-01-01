@@ -1,0 +1,112 @@
+---
+import {
+    AlertDialog,
+    AlertDialogTrigger,
+    AlertDialogContent,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogDescription,
+    AlertDialogCancel,
+} from "./starwind/alert-dialog";
+import { getMessages } from "../i18n/messages";
+const t = getMessages(Astro.currentLocale!);
+---
+
+<AlertDialog>
+    <AlertDialogTrigger asChild class="cp-button h-14 w-[188px] shrink-0 whitespace-nowrap">
+        <button>{t.download}</button>
+    </AlertDialogTrigger>
+
+    <AlertDialogContent class="relative max-h-[95vh] w-full max-w-lg overflow-auto rounded-none border-[color:var(--cp-border)] bg-[color:var(--cp-bg)] p-0 shadow-none">
+        <AlertDialogCancel
+            aria-label={t.close}
+            class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center border border-[color:var(--cp-border)] bg-white p-0 text-xl font-normal text-[color:var(--cp-muted-strong)] transition-colors duration-200 hover:bg-[color:var(--cp-panel-soft)] hover:text-[color:var(--cp-fg)]"
+        >
+            ✕
+        </AlertDialogCancel>
+
+        <AlertDialogHeader class="border-b border-[color:var(--cp-border)] px-6 pb-5 pt-6 text-left sm:px-8">
+            <AlertDialogTitle class="mb-4 pr-12 text-left text-xl font-bold text-[color:var(--cp-fg)]">{t.important}</AlertDialogTitle>
+            <AlertDialogDescription class="text-left text-[color:var(--cp-muted-strong)]">
+                <p class="mb-4 text-left">{t.downloadIntro}</p>
+            </AlertDialogDescription>
+        </AlertDialogHeader>
+
+        <div class="space-y-4 px-6 py-6 sm:px-8">
+            <details class="cp-panel p-4 text-left">
+                <summary class="cursor-pointer font-medium transition-colors hover:text-[color:var(--cp-primary)]">{t.unknown}</summary>
+                <p class="mt-2 text-sm leading-6 text-[color:var(--cp-muted-strong)]">{t.unknownBody}</p>
+            </details>
+
+            <details class="cp-panel p-4 text-left">
+                <summary class="cursor-pointer font-medium transition-colors hover:text-[color:var(--cp-primary)]">
+                    {t.protect}
+                </summary>
+                <p class="mt-2 text-sm leading-6 text-[color:var(--cp-muted-strong)]">
+                    {t.protectBody}{" "}
+                    <a
+                        href="https://support.google.com/android/answer/2812853?hl=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline"
+                        style="color: var(--cp-primary);"
+                    >
+                        {t.protectLink}
+                    </a>
+                    <br />{t.samsung}{" "}
+                    <a
+                        href="https://www.samsung.com/latin_en/support/mobile-devices/protect-your-galaxy-device-with-the-new-auto-blocker-feature/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline"
+                        style="color: var(--cp-primary);"
+                    >
+                        {t.samsungLink}
+                    </a>
+                </p>
+            </details>
+
+            <details class="cp-panel p-4 text-left">
+                <summary class="cursor-pointer font-medium transition-colors hover:text-[color:var(--cp-primary)]">
+                    {t.restricted}
+                </summary>
+                <p class="mt-2 text-sm leading-6 text-[color:var(--cp-muted-strong)]">
+                    {t.restrictedBody}{" "}
+                    <a
+                        href="https://support.google.com/android/answer/12623953?hl=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline"
+                        style="color: var(--cp-primary);"
+                    >
+                        {t.restrictedLink}
+                    </a>
+                </p>
+            </details>
+
+            <a
+                href="https://github.com/coreply/coreply/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cp-button mt-6 w-full"
+            >
+                {t.apk}
+            </a>
+
+            <a
+                href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/coreply/coreply"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block"
+            >
+                <img
+                    src="https://raw.githubusercontent.com/ImranR98/Obtainium/refs/heads/main/assets/graphics/badge_obtainium.png"
+                    alt={t.obtainium}
+                    class="mx-auto mt-4 h-auto w-48 object-contain transition-opacity hover:opacity-80"
+                />
+            </a>
+
+            <p class="mt-4 text-sm text-[color:var(--cp-muted-strong)]">{t.security}</p>
+        </div>
+    </AlertDialogContent>
+</AlertDialog>

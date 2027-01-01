@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@import "uniwind";
+@import "../../../coreply-shared-components/global.css";
+
+:root {
+    color-scheme: only light;
+    --cp-bg: oklch(0.977 0.001 17.176);
+    --cp-fg: oklch(0.221 0.008 182.201);
+    --cp-panel: oklch(1 0 0);
+    --cp-panel-soft: oklch(0.95 0.015 172.321);
+    --cp-border: oklch(0.87 0.02 172.321);
+    --cp-primary: oklch(0.63 0.108 172.321);
+    --cp-primary-strong: oklch(0.53 0.06 172.321);
+    --cp-muted: oklch(0.43 0.03 172.321);
+    --cp-muted-strong: oklch(0.33 0.02 172.321);
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--cp-bg);
+}
+
+body {
+    min-height: 100%;
+    background: var(--cp-bg);
+    color: var(--cp-fg);
+    font-family: "Outfit", system-ui, sans-serif;
+    line-height: 1.35;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.cp-kicker {
+    color: var(--cp-muted-strong);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.cp-shell {
+    border: 1px solid var(--cp-border);
+    background: var(--cp-bg);
+}
+
+.cp-pricing-cards {
+    background: repeating-linear-gradient(135deg, var(--cp-bg) 0 7px, var(--cp-border) 7px 8px);
+}
+
+.cp-panel {
+    border: 1px solid var(--cp-border);
+    background: var(--cp-panel);
+}
+
+.cp-soft-panel {
+    border: 1px solid var(--cp-border);
+    background: var(--cp-panel-soft);
+}
+
+.cp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid var(--cp-primary);
+    background: var(--cp-primary);
+    color: var(--cp-bg);
+    padding: 0.95rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cp-button:hover {
+    border-color: var(--cp-primary-strong);
+    background: var(--cp-primary-strong);
+}
+
+.cp-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid var(--cp-border);
+    background: var(--cp-panel);
+    color: var(--cp-fg);
+    padding: 0.95rem 1.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cp-button-secondary:hover {
+    background: var(--cp-panel-soft);
+}
+
+.cp-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cp-border);
+    background: var(--cp-panel);
+    transition: background-color 0.2s ease;
+}
+
+.cp-icon-button:hover {
+    background: var(--cp-panel-soft);
+}
+
+.docs-content h1 {
+    @apply mb-4 text-3xl font-bold;
+    color: var(--cp-fg);
+}
+
+.docs-content h2 {
+    @apply mb-4 border-b pb-2 text-2xl font-semibold;
+    border-color: var(--cp-border);
+    color: var(--cp-fg);
+}
+
+.docs-content h3 {
+    @apply mb-3 text-xl font-semibold;
+    color: var(--cp-fg);
+}
+
+.docs-content h4 {
+    @apply mb-2 text-lg font-medium;
+    color: var(--cp-fg);
+}
+
+.docs-content p {
+    @apply mb-4;
+    color: var(--cp-muted-strong);
+}
+
+.docs-content a {
+    @apply underline;
+    color: var(--cp-primary);
+}
+
+.docs-content ul,
+.docs-content ol {
+    @apply mb-4 ml-6;
+}
+
+.docs-content li {
+    @apply mb-2;
+    color: var(--cp-muted-strong);
+}
+
+.docs-content ul li {
+    @apply list-disc;
+}
+
+.docs-content ol li {
+    @apply list-decimal;
+}
+
+.docs-content code {
+    @apply px-2 py-1 text-sm font-mono;
+    background: var(--cp-panel-soft);
+    color: var(--cp-fg);
+    word-break: break-word;
+}
+
+.docs-content pre {
+    @apply mb-4 overflow-x-auto p-4;
+    border: 1px solid var(--cp-border);
+    background: var(--cp-panel);
+    color: var(--cp-fg);
+}
+
+.docs-content pre code {
+    @apply bg-transparent p-0 text-sm;
+}
+
+.docs-content blockquote {
+    @apply mb-4 border-l-4 pl-4 italic;
+    border-color: var(--cp-primary);
+    color: var(--cp-muted-strong);
+}
+
+.docs-content table {
+    @apply mb-4 block overflow-x-auto border-collapse;
+}
+
+.docs-content td > code {
+    word-break: normal;
+}
+
+.docs-content th {
+    @apply border px-4 py-2 text-left font-semibold;
+    border-color: var(--cp-border);
+    background: var(--cp-panel-soft);
+}
+
+.docs-content tr {
+    @apply w-full;
+}
+
+.docs-content tbody {
+    @apply w-full;
+}
+
+.docs-content thead {
+    @apply w-full;
+}
+
+.docs-content td {
+    @apply border px-4 py-2;
+    border-color: var(--cp-border);
+}
+
+.docs-content hr {
+    @apply my-8;
+    border-color: var(--cp-border);
+}

@@ -1,0 +1,281 @@
+---
+import screenshot1 from "../assets/screenshot1.gif";
+import screenshot2 from "../assets/screenshot2.jpg";
+import screenshot3 from "../assets/screenshot3.jpg";
+import demo from "../assets/demo.webp";
+import DownloadModal from "./DownloadModal.astro";
+import CornerDecorations from "./CornerDecorations.astro";
+import { getMessages } from "../i18n/messages";
+import ConversationDemo from "./ConversationDemo";
+const t = getMessages(Astro.currentLocale!);
+const [pricesBeforeCurrency, currencyAndAfter] = t.pricesUsd.split("{");
+const [currency, pricesAfterCurrency] = currencyAndAfter.split("}");
+
+const features = [
+  {
+    title: t.feature1,
+    description:
+      t.description1,
+    src: screenshot1,
+    alt: t.alt1,
+  },
+  {
+    title: t.feature2,
+    description:
+      t.description2,
+    src: screenshot2,
+    alt: t.alt2,
+  },
+  {
+    title: t.feature3,
+    description:
+      t.description3,
+    src: screenshot3,
+    alt: t.alt3,
+  },
+];
+---
+
+<div
+  id="container"
+  class="max-w-7xl mx-auto border-x border-[color:var(--cp-border)] bg-[color:var(--cp-bg)] text-[color:var(--cp-fg)]"
+>
+  <section
+    id="hero"
+    class="overflow-hidden px-4 pt-28 sm:px-6 lg:min-h-screen lg:px-8"
+  >
+    <div class="mx-auto max-w-7xl py-6 lg:min-h-[calc(100vh-12rem)]">
+      <div class="cp-shell relative overflow-hidden">
+        <div class="relative min-h-[30rem] sm:min-h-[38rem] lg:min-h-[44rem]">
+          <img
+            src={demo.src}
+            alt=""
+            class="absolute inset-x-0 bottom-0 h-auto w-full object-contain object-bottom"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[color:var(--cp-bg)]/20 via-[color:var(--cp-bg)]/88 via-35% to-[color:var(--cp-bg)]"
+          >
+          </div>
+
+          <div
+            class="relative z-10 flex min-h-[38rem] flex-col items-start justify-center px-6 py-8 text-left sm:px-8 sm:py-10 lg:min-h-[44rem] lg:px-10 lg:py-12"
+          >
+            <div class="@container w-full max-w-5xl">
+              <h1 class="text-5xl font-medium tracking-[-0.04em] sm:text-6xl">
+                {t.hero}{" "}<span
+                  class="bg-gradient-to-l from-[color:var(--cp-fg)] via-[color:var(--cp-fg)] via-80% to-[color:var(--cp-primary)] bg-clip-text font-black text-transparent"
+                  >{t.heroAccent}</span
+                >
+              </h1>
+              <p
+                class="mt-4 max-w-2xl text-md text-(--cp-muted-strong) sm:text-lg"
+              >
+                {t.subtitle}
+              </p>
+              <div
+                class="mt-6 flex flex-col items-start gap-3 @[588px]:flex-row @[588px]:items-center"
+              >
+                <a
+                  href="https://play.google.com/store/apps/details?id=app.coreply.coreplyapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex h-14 w-[188px] shrink-0 items-center justify-center overflow-hidden"
+                >
+                  <img
+                    src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                    alt="Get it on Google Play"
+                    class="shrink-0"
+                    style="width: 215.333333px; height: 83.333333px; max-width: none;"
+                  />
+                </a>
+                <DownloadModal />
+                <a
+                  href="https://github.com/coreply/coreply"
+                  class="cp-button-secondary h-14 w-[188px] shrink-0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.star}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex justify-center text-3xl text-[color:var(--cp-muted-strong)]"
+    >
+      <a href="#demo" aria-label={t.scroll}>↓</a>
+    </div>
+  </section>
+
+  <section id="demo" class="min-h-[59rem] px-4 py-16 sm:min-h-[52rem] sm:px-6 lg:px-8">
+    <ConversationDemo client:only="react" locale={Astro.currentLocale!} url={import.meta.env.COREPLY_CLOUD_URL} />
+  </section>
+
+  <section id="features" class="px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="text-center text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
+        {t.features}
+      </h2>
+      <div class="mt-12 flex flex-col gap-10">
+        {
+          features.map((feature, index) => (
+            <div
+              class={`grid gap-px border border-[color:var(--cp-border)] bg-[color:var(--cp-border)] md:grid-cols-2 ${index % 2 === 1 ? "md:[&>*:first-child]:order-2 md:[&>*:last-child]:order-1" : ""}`}
+            >
+              <div class="flex items-center bg-[color:var(--cp-bg)] p-6 sm:p-8">
+                <div class="max-w-xl">
+                  <h3 class="text-3xl font-bold tracking-[-0.03em] text-[color:var(--cp-fg)]">
+                    {feature.title}
+                  </h3>
+                  <p class="mt-4 text-lg leading-8 text-[color:var(--cp-muted-strong)]">
+                    {feature.description}
+                  </p>
+                </div>
+              </div>
+              <div class="bg-white p-4 sm:p-6">
+                <div class="relative">
+                <img
+                  src={feature.src.src}
+                  alt={feature.alt}
+                  class="w-full border border-[color:var(--cp-border)] object-cover"
+                />
+                <CornerDecorations />
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="text-center text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
+        {t.pricing}
+      </h2>
+      <div class="mt-8 grid border border-[color:var(--cp-border)] lg:grid-cols-[1fr_3fr]">
+      <div class="p-6 lg:py-12">
+      <h3 class="text-2xl font-semibold">Coreply Cloud</h3>
+      <p class="mt-3 text-base leading-7 text-[color:var(--cp-muted-strong)]">{t.cloudDescription} {pricesBeforeCurrency}<strong class="underline">{currency}</strong>{pricesAfterCurrency}</p>
+      <div class="mt-6 flex flex-col items-start gap-4">
+        <select id="billing-interval" aria-label={t.billingFrequency} class="border border-[color:var(--cp-border)] bg-white py-2 pl-3 pr-10">
+          <option value="month">{t.billedMonthly}</option>
+          <option value="quarter">{t.billedQuarterly}</option>
+        </select>
+        <p class="text-sm text-[color:var(--cp-muted)]">{t.inAppPrices}</p>
+      </div>
+      </div>
+      <div class="cp-pricing-cards grid gap-5 border-t border-[color:var(--cp-border)] p-6 md:grid-cols-3 lg:border-l lg:border-t-0">
+        <div class="cp-shell relative flex h-full flex-col gap-5 p-6">
+          <CornerDecorations />
+          <div class="flex-grow">
+            <h3 class="text-xl font-semibold">{t.free}</h3>
+            <p class="mt-5 text-3xl font-semibold">US$0 <span class="text-sm font-normal text-[color:var(--cp-muted-strong)]">{t.perMonth}</span></p>
+            <p
+              class="mt-3 text-base leading-7 text-[color:var(--cp-muted-strong)]"
+            >
+              {t.freeRequests}
+            </p>
+          </div>
+          <div class="mt-8">
+            <a
+              href="https://cloud.coreply.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cp-button w-full"
+            >
+              {t.start}
+            </a>
+          </div>
+        </div>
+        <div
+          class="cp-shell relative flex h-full flex-col gap-5 p-6"
+        >
+          <CornerDecorations />
+          <div class="flex-grow">
+            <h3 class="text-xl font-semibold">{t.pay}</h3>
+            <p class="mt-5 text-3xl font-semibold"><span id="plus-monthly-price">US$9 <span class="text-sm font-normal text-[color:var(--cp-muted-strong)]">{t.perMonth}</span></span><span id="plus-quarterly-price" hidden>US$8 <span class="text-sm font-normal text-[color:var(--cp-muted-strong)]">{t.perMonth}</span><span class="block text-sm font-normal text-[color:var(--cp-muted-strong)]">{t.quarterlyTotal}</span></span></p>
+            <p
+              class="mt-3 text-base leading-7 text-[color:var(--cp-muted-strong)]"
+            >
+              {t.plusAllowance}
+            </p>
+          </div>
+          <div class="mt-8">
+            <a
+              href="https://cloud.coreply.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cp-button w-full"
+            >
+              {t.key}
+            </a>
+          </div>
+        </div>
+        <div class="cp-shell relative flex h-full flex-col gap-5 p-6">
+          <CornerDecorations />
+          <div class="flex-grow">
+            <h3 class="text-xl font-semibold">{t.business}</h3>
+            <p class="mt-5 text-3xl font-semibold">{t.custom}</p>
+            <p class="mt-3 text-base leading-7 text-[color:var(--cp-muted-strong)]">{t.businessDescription}</p>
+          </div>
+          <div class="mt-8">
+            <a href="#contact" class="cp-button w-full">{t.contact}</a>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="mt-5 grid border border-[color:var(--cp-border)] lg:grid-cols-2">
+        <div class="p-6 lg:py-12">
+          <h3 class="text-2xl font-semibold">{t.byok}</h3>
+          <p class="mt-3 text-base leading-7 text-[color:var(--cp-muted-strong)]">{t.byokDescription}</p>
+        </div>
+        <div class="cp-pricing-cards border-t border-[color:var(--cp-border)] p-6 lg:border-l lg:border-t-0">
+          <div class="cp-shell relative flex h-full flex-col gap-5 p-6">
+            <CornerDecorations />
+            <div class="flex-grow">
+              <h4 class="text-xl font-semibold">{t.byokPricing}</h4>
+              <p class="mt-3 text-base leading-7 text-[color:var(--cp-muted-strong)]">{t.byokPricingDescription}</p>
+            </div>
+            <div class="mt-8"><a href="https://docs.coreply.app/providers/overview" class="cp-button w-full">{t.byokSetup}</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const interval = document.querySelector<HTMLSelectElement>("#billing-interval");
+    const monthlyPrice = document.querySelector<HTMLElement>("#plus-monthly-price");
+    const quarterlyPrice = document.querySelector<HTMLElement>("#plus-quarterly-price");
+    interval?.addEventListener("change", () => {
+      if (monthlyPrice && quarterlyPrice) {
+        monthlyPrice.hidden = interval.value !== "month";
+        quarterlyPrice.hidden = interval.value !== "quarter";
+      }
+    });
+  </script>
+
+  <section id="contact" class="px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="cp-shell overflow-hidden bg-white">
+        <div class="p-4 sm:p-6">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSdd_t6FEDtby9ihsBIaMxbn0kN_xfTQBEQGams7O5ZArX7p9A/viewform?embedded=true"
+            width="640"
+            height="900"
+            class="block min-h-[900px] w-full max-w-full"
+            title={t.form}
+          >
+            {t.loading}
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
