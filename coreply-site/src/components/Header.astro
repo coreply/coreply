@@ -1,0 +1,112 @@
+---
+import {
+  Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownItem,
+} from "./starwind/dropdown";
+import logo from "../assets/coreply_new.webp";
+import LanguagePicker from "./LanguagePicker.astro";
+import { getMessages } from "../i18n/messages";
+import { getRelativeLocaleUrl } from "astro:i18n";
+const t = getMessages(Astro.currentLocale!);
+const home = getRelativeLocaleUrl(Astro.currentLocale!, undefined, { normalizeLocale: false });
+---
+
+<div class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
+  <header
+    class="w-full max-w-7xl border border-[color:var(--cp-border)] bg-[color:var(--cp-bg)]/90 px-4 py-4 backdrop-blur"
+  >
+    <div class="flex items-center justify-between gap-3">
+      <a href={`${home}#hero`} class="shrink-0">
+        <img
+          src={logo.src}
+          alt={t.logo}
+          class="h-6 w-auto cursor-pointer"
+        />
+      </a>
+
+      <nav
+        class="ml-auto hidden gap-6 text-sm font-medium text-[color:var(--cp-muted-strong)] lg:flex"
+      >
+        <a
+          href={`${home}#features`}
+          class="transition-colors duration-200 hover:text-[color:var(--cp-fg)]"
+        >
+          {t.features}
+        </a>
+        <a
+          href={`${home}#pricing`}
+          class="transition-colors duration-200 hover:text-[color:var(--cp-fg)]"
+        >
+          {t.pricing}
+        </a>
+        <a
+          href="https://docs.coreply.app"
+          class="transition-colors duration-200 hover:text-[color:var(--cp-fg)]"
+        >
+          {t.docs}
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <LanguagePicker />
+        <a
+          href="https://cloud.coreply.app/"
+          class="cp-button header-login"
+        >
+          {t.login}
+        </a>
+      <div class="lg:hidden">
+        <Dropdown>
+          <DropdownTrigger asChild>
+            <button
+              class="flex h-10 w-10 items-center justify-center border border-[color:var(--cp-border)] bg-white text-xl text-[color:var(--cp-fg)] transition-colors duration-200 hover:bg-[color:var(--cp-panel-soft)]"
+              aria-label={t.menu}
+            >
+              ☰
+            </button>
+          </DropdownTrigger>
+          <DropdownContent
+            align="end"
+            sideOffset={8}
+            class="min-w-[10rem] rounded-none border-[color:var(--cp-border)] bg-white p-0 shadow-none"
+          >
+            <DropdownItem
+              as="a"
+              href={`${home}#features`}
+              class="px-4 py-3 text-sm font-medium text-[color:var(--cp-fg)] hover:bg-[color:var(--cp-panel-soft)]"
+            >
+              {t.features}
+            </DropdownItem>
+            <DropdownItem
+              as="a"
+              href={`${home}#pricing`}
+              class="px-4 py-3 text-sm font-medium text-[color:var(--cp-fg)] hover:bg-[color:var(--cp-panel-soft)]"
+            >
+              {t.pricing}
+            </DropdownItem>
+            <DropdownItem
+              as="a"
+              href="https://docs.coreply.app"
+              class="px-4 py-3 text-sm font-medium text-[color:var(--cp-fg)] hover:bg-[color:var(--cp-panel-soft)]"
+            >
+              {t.docs}
+            </DropdownItem>
+          </DropdownContent>
+        </Dropdown>
+      </div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<style>
+  .header-login {
+    height: 2.5rem;
+    flex-shrink: 0;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+</style>

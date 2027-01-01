@@ -1,0 +1,32 @@
+{
+  "$schema": "https://starwind.dev/config-schema.json",
+  "tailwind": {
+    "css": "src/styles/starwind.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "componentDir": "src/components",
+  "utilsDir": "src/lib/utils",
+  "components": [
+    {
+      "name": "button",
+      "version": "2.1.0"
+    },
+    {
+      "name": "alert-dialog",
+      "version": "1.0.0"
+    },
+    {
+      "name": "dropdown",
+      "version": "1.1.0"
+    },
+    {
+      "name": "input",
+      "version": "1.3.2"
+    },
+    {
+      "name": "textarea",
+      "version": "1.3.2"
+    }
+  ]
+}

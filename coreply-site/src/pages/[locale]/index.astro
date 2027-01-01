@@ -1,0 +1,13 @@
+---
+import { locales } from "../../i18n/locales";
+import Home from "../../components/Home.astro";
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return locales.filter(({ id }) => id !== "en").map(({ id }) => ({ params: { locale: id } }));
+}
+---
+
+<Layout>
+  <Home />
+</Layout>
