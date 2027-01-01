@@ -11,20 +11,24 @@ msgstr ""
 msgid "(empty)"
 msgstr "(vacío)"
 
+#: src/app/index.tsx:512
+msgid "About & Support"
+msgstr ""
+
 #: src/app/accessibility-disclosure.tsx:42
 msgid "Accessibility Service Disclosure"
 msgstr "Uso de datos del servicio de accesibilidad"
 
-#: src/app/index.tsx:266
+#: src/app/index.tsx:323
 msgid "Accessibility service is enabled"
 msgstr "El servicio de accesibilidad está activado"
 
-#: src/app/cloud-account.tsx:59
+#: src/app/cloud-account.tsx:61
 msgid "Account"
 msgstr "Cuenta"
 
-#: src/app/index.tsx:311
-#: src/app/profile.tsx:191
+#: src/app/index.tsx:374
+#: src/app/profile.tsx:189
 msgid "API Provider"
 msgstr "Proveedor de API"
 
@@ -34,13 +38,13 @@ msgstr "Proveedor de API"
 
 #. Heading for Android app suggestion settings provided by Coreply
 #: src/app/select-apps.tsx:253
-msgid "Built-in App Profiles"
-msgstr "Perfiles de aplicaciones predefinidos"
+#~ msgid "Built-in App Profiles"
+#~ msgstr "Perfiles de aplicaciones predefinidos"
 
 #. Heading for profiles provided by Coreply
 #: src/app/select-apps.tsx:250
-msgid "Built-in profiles"
-msgstr ""
+#~ msgid "Built-in profiles"
+#~ msgstr ""
 
 #: src/app/select-apps.tsx:250
 #~ msgid "Built-in profiles can be customized and restored to their defaults."
@@ -48,26 +52,26 @@ msgstr ""
 
 #. Heading for website suggestion settings provided by Coreply
 #: src/app/select-apps.tsx:251
-msgid "Built-in Website Profiles"
-msgstr "Perfiles de sitios web predefinidos"
+#~ msgid "Built-in Website Profiles"
+#~ msgstr "Perfiles de sitios web predefinidos"
 
-#: src/app/cloud-account.tsx:84
-#: src/app/index.tsx:352
+#: src/app/cloud-account.tsx:86
+#: src/app/index.tsx:431
 msgid "Checking your session..."
 msgstr "Comprobando tu sesión..."
 
-#: src/app/index.tsx:298
+#: src/app/index.tsx:359
 msgid "Choose apps and customize their profiles."
 msgstr "Elige las apps y personaliza sus perfiles."
 
-#: src/app/index.tsx:297
+#: src/app/index.tsx:358
 msgid "Choose websites and customize their profiles."
 msgstr ""
 
 #. Copies default settings from a built-in profile
 #. Copies default settings from a built-in profile
-#: src/app/profile.tsx:115
-#: src/app/profile.tsx:116
+#: src/app/profile.tsx:121
+#: src/app/profile.tsx:122
 msgid "Copy from preset"
 msgstr "Copiar de una configuración predefinida"
 
@@ -76,7 +80,7 @@ msgstr "Copiar de una configuración predefinida"
 msgid "Coreply built-in profiles"
 msgstr "Perfiles predefinidos de Coreply"
 
-#: src/app/index.tsx:311
+#: src/app/index.tsx:373
 msgid "Coreply Cloud"
 msgstr "Coreply Cloud"
 
@@ -92,11 +96,11 @@ msgstr "Coreply no está vinculado a las apps de esta lista ni cuenta con el res
 msgid "Coreply is not affiliated with or endorsed by the websites listed here. Because third-party websites can change at any time, Coreply may stop working or behave differently even for websites shown as supported."
 msgstr ""
 
-#: src/app/index.tsx:258
+#: src/app/index.tsx:315
 msgid "Coreply is off"
 msgstr "Coreply está desactivado"
 
-#: src/app/index.tsx:258
+#: src/app/index.tsx:314
 msgid "Coreply is on"
 msgstr "Coreply está activado"
 
@@ -108,11 +112,11 @@ msgstr "Cada app funciona de forma distinta, por lo que Coreply podría no funci
 msgid "Coreply may not work on these websites, or may behave unexpectedly, because every website is different. If enabled, on-screen content from these websites may be sent to the API service you configured to generate suggestions."
 msgstr ""
 
-#: src/app/index.tsx:392
+#: src/app/index.tsx:471
 msgid "Coreply Settings"
 msgstr "Ajustes de Coreply"
 
-#: src/app/index.tsx:263
+#: src/app/index.tsx:320
 msgid "Coreply suggestions are enabled in this extension"
 msgstr "Las sugerencias de Coreply están activadas en esta extensión"
 
@@ -128,15 +132,15 @@ msgstr "El servicio de accesibilidad de Coreply lee el texto de la pantalla, det
 msgid "Couldn't check your session."
 msgstr "No se pudo comprobar tu sesión."
 
-#: src/components/get-more-usage-button.tsx:40
+#: src/components/get-more-usage-button.tsx:64
 msgid "Couldn't check your subscription"
 msgstr "No se pudo comprobar tu suscripción"
 
-#: src/app/cloud-account.tsx:71
+#: src/app/cloud-account.tsx:73
 msgid "Couldn't open subscription management. Please try again."
 msgstr "No se pudo abrir la gestión de suscripciones. Vuelve a intentarlo."
 
-#: src/components/get-more-usage-button.tsx:34
+#: src/components/get-more-usage-button.tsx:49
 msgid "Couldn't open the upgrade page. Please try again."
 msgstr "No se pudo abrir la página para cambiar de plan. Vuelve a intentarlo."
 
@@ -151,8 +155,8 @@ msgstr "Perfiles de aplicaciones personalizados"
 
 #. Heading for profiles without a built-in preset
 #: src/app/select-apps.tsx:272
-msgid "Custom profiles"
-msgstr ""
+#~ msgid "Custom profiles"
+#~ msgstr ""
 
 #. Heading for website suggestion settings created by the user
 #: src/app/select-apps.tsx:275
@@ -167,9 +171,13 @@ msgstr "Perfiles de sitios web personalizados"
 msgid "Delete All Logs"
 msgstr "Eliminar todos los registros"
 
-#: src/app/profile.tsx:187
+#: src/app/profile.tsx:185
 msgid "Delete profile"
 msgstr "Eliminar perfil"
+
+#: src/app/index.tsx:568
+msgid "Discord Server"
+msgstr ""
 
 #. placeholder {0}: log.durationMs
 #: src/app/troubleshooting-logs.tsx:98
@@ -181,6 +189,10 @@ msgstr "Duración: {0} ms"
 msgid "Edit {0} profile"
 msgstr "Editar el perfil de {0}"
 
+#: src/app/index.tsx:583
+msgid "Email: hello@coreply.app"
+msgstr ""
+
 #. placeholder {0}: app.name
 #: src/app/select-apps.tsx:98
 msgid "Enable {0}"
@@ -191,6 +203,7 @@ msgstr "Activar {0}"
 #~ msgstr "Activa los perfiles para extraer contenido de las páginas cuyas URL coincidan con sus criterios. Los cambios en los perfiles no afectan a las configuraciones predefinidas incluidas."
 
 #: src/app/select-apps.tsx:227
+#: src/app/troubleshooting-logs.tsx:60
 msgid "Error"
 msgstr "Error"
 
@@ -225,8 +238,12 @@ msgstr "Finalizar la configuración y seleccionar aplicaciones"
 msgid "Finish setup and select websites"
 msgstr "Finalizar la configuración y seleccionar sitios web"
 
+#: src/app/index.tsx:538
+msgid "Follow on Instagram"
+msgstr ""
+
 #. Button to purchase more Coreply Cloud usage
-#: src/components/get-more-usage-button.tsx:30
+#: src/components/get-more-usage-button.tsx:42
 msgid "Get more usage"
 msgstr "Ampliar cuota"
 
@@ -239,7 +256,7 @@ msgstr "Sugerencia adecuada: {0}"
 msgid "How your data is shared"
 msgstr "Cómo se comparten tus datos"
 
-#: src/app/accessibility-disclosure.tsx:96
+#: src/app/accessibility-disclosure.tsx:101
 msgid "I Agree & Enable"
 msgstr "Aceptar y activar"
 
@@ -251,7 +268,7 @@ msgstr "Cargando las apps instaladas..."
 msgid "Loading logs..."
 msgstr "Cargando los registros..."
 
-#: src/app/index.tsx:345
+#: src/app/index.tsx:421
 msgid "Manage account"
 msgstr "Gestionar cuenta"
 
@@ -259,11 +276,11 @@ msgstr "Gestionar cuenta"
 #~ msgid "Manage profiles and choose where Coreply runs."
 #~ msgstr "Gestiona tus perfiles y elige en qué apps usar Coreply."
 
-#: src/app/cloud-account.tsx:68
+#: src/app/cloud-account.tsx:70
 msgid "Manage subscription"
 msgstr "Gestionar suscripción"
 
-#: src/components/get-more-usage-button.tsx:41
+#: src/components/get-more-usage-button.tsx:69
 msgid "Manage your existing subscription before purchasing another plan."
 msgstr "Gestiona tu suscripción actual antes de comprar otro plan."
 
@@ -285,12 +302,16 @@ msgid "No logs yet"
 msgstr "Todavía no hay registros"
 
 #. Declines enabling the accessibility service for now
-#: src/app/accessibility-disclosure.tsx:104
+#: src/app/accessibility-disclosure.tsx:109
 msgid "Not now"
 msgstr "Ahora no"
 
+#: src/app/index.tsx:596
+msgid "Official Website"
+msgstr ""
+
 #. Button to dismiss a subscription notice
-#: src/components/get-more-usage-button.tsx:43
+#: src/components/get-more-usage-button.tsx:83
 msgid "OK"
 msgstr "Aceptar"
 
@@ -303,7 +324,7 @@ msgstr "Chat de bienvenida"
 #~ msgid "Other Apps"
 #~ msgstr "Otras apps"
 
-#: src/components/get-more-usage-button.tsx:41
+#: src/components/get-more-usage-button.tsx:74
 msgid "Please check your connection and try again before purchasing."
 msgstr "Comprueba tu conexión y vuelve a intentarlo antes de comprar."
 
@@ -311,13 +332,13 @@ msgstr "Comprueba tu conexión y vuelve a intentarlo antes de comprar."
 msgid "Please read the following disclosure carefully."
 msgstr "Lee atentamente la siguiente información."
 
-#: src/app/profile.tsx:105
+#: src/app/profile.tsx:111
 msgid "Profile"
 msgstr "Perfil"
 
 #: src/app/select-apps.tsx:210
-msgid "Profiles"
-msgstr "Perfiles"
+#~ msgid "Profiles"
+#~ msgstr "Perfiles"
 
 #. placeholder {0}: log.providerId
 #: src/app/troubleshooting-logs.tsx:87
@@ -325,7 +346,7 @@ msgid "Provider: {0}"
 msgstr "Proveedor: {0}"
 
 #. Resets the profile to its default settings
-#: src/app/profile.tsx:172
+#: src/app/profile.tsx:170
 msgid "Reset to default"
 msgstr "Restablecer valores predeterminados"
 
@@ -338,28 +359,32 @@ msgstr "Reintentar"
 msgid "Review and enable accessibility"
 msgstr "Revisar y activar la accesibilidad"
 
-#: src/app/index.tsx:417
+#: src/app/index.tsx:497
 msgid "Review recent suggestion fetch details."
 msgstr "Consulta los detalles de las últimas solicitudes de sugerencias."
 
+#: src/app/index.tsx:342
+#: src/app/index.tsx:354
 #: src/app/select-apps.tsx:210
 msgid "Select Apps"
 msgstr "Elegir apps"
 
+#: src/app/index.tsx:341
+#: src/app/index.tsx:353
 #: src/app/select-apps.tsx:210
 msgid "Select Websites"
 msgstr "Elegir sitios web"
 
-#: src/app/cloud-account.tsx:74
+#: src/app/cloud-account.tsx:76
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
 #. placeholder {0}: session.user.email
-#: src/app/cloud-account.tsx:61
+#: src/app/cloud-account.tsx:63
 msgid "Signed in as {0}"
 msgstr "Sesión iniciada como {0}"
 
-#: src/app/cloud-account.tsx:74
+#: src/app/cloud-account.tsx:76
 msgid "Signing out..."
 msgstr "Cerrando sesión..."
 
@@ -377,19 +402,23 @@ msgstr "Sugerencia: {0}"
 msgid "Tap a suggestion to insert the next word, or hold it to insert the whole suggestion."
 msgstr "Toca una sugerencia para insertar la siguiente palabra. Mantenla pulsada para insertar toda la sugerencia."
 
-#: src/app/index.tsx:267
+#: src/app/index.tsx:324
 msgid "Tap the toggle to start Coreply"
 msgstr "Toca el interruptor para activar Coreply"
 
-#: src/app/index.tsx:264
+#: src/app/index.tsx:321
 msgid "Tap the toggle to start Coreply in this extension"
 msgstr "Toca el interruptor para activar Coreply en esta extensión"
+
+#: src/app/index.tsx:553
+msgid "Telegram Discussion"
+msgstr ""
 
 #: src/app/accessibility-disclosure.tsx:72
 msgid "The data described above will be sent to the API or service according to your setup. The purpose of the data collection/sharing described above is to generate context-aware typing suggestions, which is this app's core feature."
 msgstr "Los datos descritos se enviarán a la API o al servicio que hayas configurado. Se recopilan y comparten para generar sugerencias de texto adaptadas al contexto de tus conversaciones, que es la función principal de esta app."
 
-#: src/app/index.tsx:404
+#: src/app/index.tsx:484
 msgid "Troubleshooting"
 msgstr "Solución de problemas"
 
@@ -412,17 +441,21 @@ msgstr "Texto escrito: {0}"
 msgid "Unknown error"
 msgstr "Error desconocido"
 
-#: src/app/index.tsx:381
+#: src/app/index.tsx:457
 msgid "Use an API key or third-party provider"
 msgstr "Usar una clave API o un proveedor externo"
 
-#: src/app/index.tsx:318
+#: src/app/index.tsx:388
 msgid "Use Coreply Cloud"
 msgstr "Usar Coreply Cloud"
 
-#: src/app/index.tsx:414
+#: src/app/index.tsx:494
 msgid "View Logs"
 msgstr "Ver registros"
+
+#: src/app/index.tsx:523
+msgid "View on GitHub"
+msgstr ""
 
 #: src/app/accessibility-disclosure.tsx:55
 msgid "What data is collected"
@@ -432,6 +465,6 @@ msgstr "Qué datos se recopilan"
 msgid "Yes"
 msgstr "Sí"
 
-#: src/components/get-more-usage-button.tsx:40
+#: src/components/get-more-usage-button.tsx:62
 msgid "You already have a subscription"
 msgstr "Ya tienes una suscripción"
