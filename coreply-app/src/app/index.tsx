@@ -15,7 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { View } from "react-native";
 import { Text, TextClassContext } from "@/components/ui/text";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRight, ExternalLink } from "lucide-react-native";
+import * as Linking from "expo-linking";
 
 import { ThemedView } from "@/components/themed-view";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
@@ -52,6 +53,14 @@ import { isBrowserExtension, openOnboardingTab } from "@/utils/extension";
 import { createAsyncStorage } from "@/constants/storage";
 
 const onboardingStorage = createAsyncStorage("coreply.onboarding");
+
+function openExternalUrl(url: string) {
+  if (Platform.OS === "web") {
+    window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  }
+  void Linking.openURL(url);
+}
 
 const billingClient = createBillingClient(
   process.env.EXPO_PUBLIC_COREPLY_CLOUD_URL!,
@@ -378,6 +387,101 @@ export default function SettingsScreen() {
                       </View>
                     </View>
                   )}
+                  <View className="border-t border-border pt-3">
+                    <Text className="mb-2 text-lg px-3 font-semibold">
+                      <Trans>About & Support</Trans>
+                    </Text>
+                    <View className="px-3 pb-3">
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border border-border bg-form px-3 py-3 shadow-none"
+                        onPress={() =>
+                          openExternalUrl("https://github.com/coreply/coreply")
+                        }
+                      >
+                        <Text className="text-base text-foreground font-medium">
+                          <Trans>View on GitHub</Trans>
+                        </Text>
+                        <Icon
+                          as={ExternalLink}
+                          className="size-4 text-muted-foreground"
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
+                        onPress={() =>
+                          openExternalUrl("https://instagram.com/coreply.app")
+                        }
+                      >
+                        <Text className="text-base text-foreground font-medium">
+                          <Trans>Follow on Instagram</Trans>
+                        </Text>
+                        <Icon
+                          as={ExternalLink}
+                          className="size-4 text-muted-foreground"
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
+                        onPress={() =>
+                          openExternalUrl("https://t.me/coreplyappgroup")
+                        }
+                      >
+                        <Text className="text-base text-foreground font-medium">
+                          <Trans>Telegram Discussion</Trans>
+                        </Text>
+                        <Icon
+                          as={ExternalLink}
+                          className="size-4 text-muted-foreground"
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
+                        onPress={() =>
+                          openExternalUrl("https://discord.gg/zCsQKmTFTk")
+                        }
+                      >
+                        <Text className="text-base text-foreground font-medium">
+                          <Trans>Discord Server</Trans>
+                        </Text>
+                        <Icon
+                          as={ExternalLink}
+                          className="size-4 text-muted-foreground"
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
+                        onPress={() =>
+                          openExternalUrl("mailto:hello@coreply.app")
+                        }
+                      >
+                        <Text className="text-base text-foreground font-medium">
+                          <Trans>Email: hello@coreply.app</Trans>
+                        </Text>
+                        <Icon
+                          as={ExternalLink}
+                          className="size-4 text-muted-foreground"
+                        />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-row items-center justify-between rounded-none border-x border-b border-border bg-form px-3 py-3 shadow-none"
+                        onPress={() => openExternalUrl("https://coreply.app")}
+                      >
+                        <Text className="text-base text-foreground font-medium">
+                          <Trans>Official Website</Trans>
+                        </Text>
+                        <Icon
+                          as={ExternalLink}
+                          className="size-4 text-muted-foreground"
+                        />
+                      </Button>
+                    </View>
+                  </View>
                 </View>
               </ScrollView>
             </KeyboardAvoidingView>
