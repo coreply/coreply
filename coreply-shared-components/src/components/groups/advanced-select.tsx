@@ -38,9 +38,9 @@ export function AdvancedSelect({
   return (
     <View>
       {triggerLabel ? (
-        <Button variant="ghost" disabled={disabled} onPress={() => setOpen(true)}>
+        <Button variant="ghost" className="self-center" disabled={disabled} onPress={() => setOpen(true)}>
           {triggerIcon}
-          <Text>{triggerLabel}</Text>
+          <Text numberOfLines={1}>{triggerLabel}</Text>
         </Button>
       ) : (
         <Button variant="outline" className={cn("w-full justify-between", invalid && "border-destructive")} disabled={disabled} onPress={() => setOpen(true)}>
