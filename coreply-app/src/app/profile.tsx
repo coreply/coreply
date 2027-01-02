@@ -20,6 +20,8 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { SchemaForm } from "@/components/ui/form";
+import { useProviderSettings } from "@/components/use-provider-settings";
+import { cloudId, providerIds, providerStatus } from "@/lib/provider-status";
 import { storageManager } from "@/constants/storage-manager";
 import CoreplyModule from "@/modules/coreply-module/src/CoreplyModule";
 import { syncStoredSettings } from "@/utils/sync-stored-settings";
@@ -32,7 +34,10 @@ export default function ProfileScreen() {
   const [availableProfiles, setAvailableProfiles] = useState<Profile[]>([]);
   const [profileSettingsSchema, setProfileSettingsSchema] =
     useState<ProviderDefinition["profileSettingsSchema"]>();
-  const [globalProviderId, setGlobalProviderId] = useState<string>();
+  const { data: providers } = useProviderSettings();
+  const globalProviderId = providers?.providerId;
+  const available = providerIds.filter(key => key === cloudId ||
+    (providers && providerStatus(key, providers.configs[key]) === "configured"));
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
   const latestProfile = useRef<Profile | undefined>(undefined);
@@ -60,7 +65,8 @@ export default function ProfileScreen() {
 
   useEffect(() => {
     async function load() {
-      const providerId = await storageManager.loadProviderId();
+      const providerId = globalProviderId;
+      if (!providerId) return;
       let profiles: Profile[];
       if (platform === "android") {
         const installed = await CoreplyModule.getInstalledAppsAsync();
@@ -76,13 +82,12 @@ export default function ProfileScreen() {
       if (!found) throw new Error("Profile not found");
       setAvailableProfiles(profiles);
       setProfile(found);
-      setGlobalProviderId(providerId);
       setProfileSettingsSchema(providerDefinitions[(found.providerId ?? providerId) as keyof typeof providerDefinitions].profileSettingsSchema);
       latestProfile.current = found;
       savedValue.current = JSON.stringify(profileSchema.parse(found));
     }
     void load();
-  }, [id, platform]);
+  }, [id, platform, globalProviderId]);
 
   async function replace(next: Profile) {
     await storageManager.saveProfile(next);
@@ -187,14 +192,17 @@ export default function ProfileScreen() {
                 )}
               </View>
               <Text className="text-sm font-medium"><Trans>API Provider</Trans></Text>
+              {providers && !available.some(key => key === (profile.providerId ?? globalProviderId)) && (
+                <Text className="text-sm text-destructive"><Trans>This provider needs setup. Configure it in Settings or choose another provider.</Trans></Text>
+              )}
               <ProviderSelector
                 selectedProviderKey={profile.providerId ?? null}
+                providerIds={providerIds.filter(key => available.includes(key) || key === profile.providerId)}
                 allowGlobalDefault
                 onProviderChange={(option) => {
                   void action(async () => {
                     const providerId = option?.value ?? globalProviderId;
                     if (!providerId) return;
-                    await storageManager.ensureProviderConfig(providerId);
                     setProfileSettingsSchema(providerDefinitions[providerId as keyof typeof providerDefinitions].profileSettingsSchema);
                     const current = latestProfile.current;
                     if (!current) return;
